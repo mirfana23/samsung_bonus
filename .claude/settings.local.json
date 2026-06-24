@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//private/tmp/**)",
+      "Bash(curl -sL -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36\" \"https://samsung-bonus.pages.dev/\" -o samsung_index.html -w \"HTTP:%{http_code} SIZE:%{size_download} TYPE:%{content_type}\\\\n\")",
+      "Bash(mkdir -p site)",
+      "Bash(cp /tmp/samsung_index.html site/index.html)",
+      "Bash(cp /tmp/stock_price.json site/stock_price.json)",
+      "Bash(awk 'NR>=9645 && NR<=9652{printf \"%d: %s\\\\n\",NR,$0}' site/index.html)",
+      "Bash(awk 'NR==5051||NR==5052||NR==5053{printf \"%d: %s\\\\n\",NR,$0}' site/index.html)",
+      "Bash(awk 'NR==20||NR==47||NR==48||NR==10093{printf \"%d: %s\\\\n\",NR,$0}' site/index.html)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
