@@ -14,6 +14,21 @@ python3 -m http.server 8765 --directory .
 
 (Any static file server works; `stock_price.json` must sit next to `index.html`.)
 
+## Language toggle (Korean / English)
+
+A 🌐 button in the header (next to the dark/light toggle) switches the whole page
+between Korean and English.
+
+- **Default:** auto-detects the browser language (English UI for English browsers,
+  otherwise Korean); your choice is then remembered in `localStorage`
+  (`samsungBonus.lang`).
+- **How it works:** an inline i18n layer at the end of `index.html` holds a Korean→English
+  dictionary (~374 phrases). It translates static text on load and uses a `MutationObserver`
+  to translate dynamically-rendered results (calculations, tables, charts) on the fly.
+- **Numbers stay native:** Korean unit glyphs (`조 / 억 / 만원 / 주 / 개월`) are intentionally
+  left unchanged in both languages, so figures keep the original layout and width.
+- Anything not in the dictionary (e.g. number-only fragments) simply stays Korean.
+
 ## What was removed
 
 - **Live chat widget** — floating `chatFab` button + `chatPopup` window, HTML + JS.
