@@ -1711,6 +1711,40 @@ label.academic-row{cursor:pointer}
         return isNaN(n) ? def : Math.max(0, Math.min(12, n));
     }
 
+    // 상단 카드와 3개년 표가 같은 값을 쓰도록 연도별 입력과 정산을 한 곳에서 계산
+    function isSimpleMode() {
+        return !!document.getElementById('bonusPanel')?.classList.contains('calc-simple');
+    }
+
+    function yearPayType(year) {
+        return year <= 2026 ? _basePayType : (_payTypeOv[year] || _basePayType);
+    }
+
+    function yearWorkMonths(year) {
+        if (year <= 2026) return _baseWorkMonths;
+        return _yearWorkMonths[year] ?? (isSimpleMode() ? _baseWorkMonths : 12);
+    }
+
+    function yearAvgSalary(year) {
+        const base = _baseAvgSalary ?? (+document.getElementById('avgSalary').value || 0);
+        return year <= 2026 ? base : (_avgSalOv[year] ?? base * growthFactorForYear(year));
+    }
+
+    // 주식은 1주 단위로만 지급되므로 버림한 주수로 평가
+    function settleBonus(annualPay, opiPre, spPre, stockPx) {
+        const override = Number(document.getElementById('taxOverride')?.value);
+        const bonusPre = Math.max(0, opiPre + spPre);
+        let rate = 0;
+        if (Number.isFinite(override) && override > 0) rate = override / 100;
+        else if (getTaxScheme() === 'flat') rate = 0.209;
+        else if (bonusPre > 0) rate = Math.min(bonusTaxDeducted(annualPay, bonusPre) / bonusPre, 0.70);
+        const opi = Math.round(opiPre * (1 - rate));
+        const spPost = spPre > 0 ? spPre * (1 - rate) : 0;
+        const shares = Math.floor(spPost * 10000 / stockPx) || 0;
+        const stVal = Math.round(shares * stockPx / 10000);
+        return { rate, opi, spPost, shares, stVal };
+    }
+
     function calculate() {
 
         const hMem = +document.getElementById('hMem').value || 0;
@@ -1735,7 +1769,14 @@ label.academic-row{cursor:pointer}
 
         // myStatus → salaryType, myGrade, myGradeMul, baseSalary(만원)
 
-        const myStatus = document.getElementById('myStatus').value;
+        const simpleInputs = isSimpleMode();
+        const inputYear = getFocusedYear();
+        let myStatus = document.getElementById('myStatus').value;
+        const baseStatusIsMonthly = myStatus === 'monthly';
+        // 간편 모드의 입력칸은 2026년 기준값이므로, 선택 연도의 급여는 여기서 환산
+        if (simpleInputs && yearPayType(inputYear) !== _basePayType) {
+            myStatus = yearPayType(inputYear) === 'monthly' ? 'monthly' : _baseAnnualStatus;
+        }
 
         const STATUS_MAP = {
 
@@ -1763,7 +1804,9 @@ label.academic-row{cursor:pointer}
 
         const myBaseSalary = statusInfo.base;  // 직급별 베이스 연봉(만원), 세금 누진 계산용
 
-        const salaryInput = +document.getElementById('mySalary').value || 0;
+        const salaryInput = simpleInputs
+            ? projectedSalaryForYear(inputYear)
+            : +document.getElementById('mySalary').value || 0;
 
 
 
@@ -1775,13 +1818,17 @@ label.academic-row{cursor:pointer}
 
 
 
-        document.getElementById('salaryLabel').innerHTML  = salaryType === 'monthly' ? '내 월급여 <span style="font-size:12px;color:var(--mute);font-weight:400;">(공통+능력+직무조정급)</span>' : '내 연봉 <span style="font-size:12px;color:var(--mute);font-weight:400;">(계약연봉+업성)</span>';
+        document.getElementById('salaryLabel').innerHTML  = baseStatusIsMonthly ? '내 월급여 <span style="font-size:12px;color:var(--mute);font-weight:400;">(공통+능력+직무조정급)</span>' : '내 연봉 <span style="font-size:12px;color:var(--mute);font-weight:400;">(계약연봉+업성)</span>';
 
 
 
-        const myMonths   = _parseMonths(document.getElementById('myMonths').value, 12);
+        const myMonths   = simpleInputs
+            ? yearWorkMonths(inputYear)
+            : _parseMonths(document.getElementById('myMonths').value, 12);
 
-        const avgSalary  = +document.getElementById('avgSalary').value  || 0;
+        const avgSalary  = simpleInputs || (inputYear > 2026 && _avgSalOv[inputYear] == null)
+            ? yearAvgSalary(inputYear)
+            : +document.getElementById('avgSalary').value || 0;
 
         const stockPrice = +document.getElementById('stockPrice').value || 255000;
 
@@ -2233,13 +2280,16 @@ label.academic-row{cursor:pointer}
 
             const spShare     = totalPre > 0 ? spPre  / totalPre : 0;
 
+            const settled      = settleBonus(taxBase, opiPre, spPre, stockPrice);
+
             const opiTaxLocal = incomeTax * opiShare;
 
             const spTax       = incomeTax * spShare;
 
-            const opiPostLocal = opiPre - opiTaxLocal;
+            const opiPostLocal = settled.opi;
 
-            const spPost       = spPre - spTax;
+            // 자사주 평가액 = 지급 주수(버림) × 기준가
+            const spPost       = settled.stVal;
 
             const effectiveRate = totalPre > 0 ? (totalTaxAndIns / totalPre * 100) : 0;
 
@@ -2279,9 +2329,7 @@ label.academic-row{cursor:pointer}
 
 
 
-            const postWon  = spPost * 10000;
-
-            const totalShares = Math.floor(postWon / stockPrice) || 0;
+            const totalShares = settled.shares;
 
 
 
@@ -2312,7 +2360,7 @@ label.academic-row{cursor:pointer}
                     <div class="hero-badges">
                         <div><div class="mini-stat-lbl">세전 합계</div><div class="mini-stat-val">${fmtMoney(opiPre + spPre)}</div></div>
                         <div><div class="mini-stat-lbl">실효세율</div><div class="mini-stat-val tax">${effTaxRate.toFixed(1)}%</div></div>
-                        <div><div class="mini-stat-lbl">3개년 실수령</div><div class="mini-stat-val" data-hero-3yr>—</div></div>
+                        <div><div class="mini-stat-lbl">3년 성과급 합계</div><div class="mini-stat-val" data-hero-3yr>—</div></div>
                     </div>
                 </div>
                 <div class="split-bar-wrap">
@@ -3036,9 +3084,14 @@ label.academic-row{cursor:pointer}
             document.getElementById('myMonths').value = focusedYear === 2026
                 ? _baseWorkMonths
                 : (_yearWorkMonths[focusedYear] ?? 12);
-            calculate();
+        } else if (_baseSalaryInput != null) {
+            // 상세 모드가 남긴 선택 연도 값을 2026년 기준값으로 되돌림
+            document.getElementById('myStatus').value = _basePayType === 'monthly' ? 'monthly' : _baseAnnualStatus;
+            document.getElementById('mySalary').value = _baseSalaryInput;
+            document.getElementById('avgSalary').value = _baseAvgSalary;
+            document.getElementById('myMonths').value = _baseWorkMonths;
         }
-        if (typeof calcAccum === 'function') calcAccum();
+        calculate();
     };
 
     function simpleOpId(year, dept) {
@@ -3077,12 +3130,11 @@ label.academic-row{cursor:pointer}
         gaOnce('calc_work_months_change', { year: String(year) });
         if (year === 2026) _baseWorkMonths = months;
         else _yearWorkMonths[year] = months;
-        if (year === getFocusedYear()) {
+        if (year === getFocusedYear() && !isSimpleMode()) {
             const currentMonths = document.getElementById('myMonths');
             if (currentMonths) currentMonths.value = months;
-            calculate();
         }
-        calcAccum();
+        calculate();
     };
 
     window.queueYearWorkMonths = function(year, value) {
@@ -3206,9 +3258,8 @@ label.academic-row{cursor:pointer}
         else _salOv[year] = n;
         if (year === getFocusedYear() && !document.getElementById('bonusPanel')?.classList.contains('calc-simple')) {
             document.getElementById('mySalary').value = projectedSalaryForYear(year);
-            calculate();
         }
-        calcAccum();
+        calculate();
     };
     window.queueSalOverride = function(year, val) {
         clearTimeout(_salaryOverrideTimers[year]);
@@ -3223,9 +3274,8 @@ label.academic-row{cursor:pointer}
         if (input) input.value = '';
         if (year === getFocusedYear() && !document.getElementById('bonusPanel')?.classList.contains('calc-simple')) {
             applyFocusedCompInputs(year);
-            calculate();
         }
-        calcAccum();
+        calculate();
     };
 
     window.setAccumDept = function(dept) {
@@ -3242,8 +3292,7 @@ label.academic-row{cursor:pointer}
         const grow          = 1 + growthPct / 100;
 
         // 3개년 누적 시작연도 = 현재 날짜 자동 (OPI 지급일 매해 1/30 지나면 다음 사이클로)
-        const _accNow = new Date();
-        const startYear = (_accNow >= new Date(_accNow.getFullYear(), 0, 30)) ? _accNow.getFullYear() : _accNow.getFullYear() - 1;
+        const startYear = 2026;   // 화면의 연도 선택(2026~2028)과 항상 같은 구간
         const yrVal = String(startYear);
 
         const stockPx       = +document.getElementById('stockPrice').value || 255000;
@@ -3253,11 +3302,6 @@ label.academic-row{cursor:pointer}
         const payModel      = window.__accumPayModel || {};
 
         const basePayType   = _basePayType;
-
-        const taxOverrideValue = Number(document.getElementById('taxOverride')?.value);
-        const manualEffRate = Number.isFinite(taxOverrideValue) && taxOverrideValue > 0
-            ? taxOverrideValue / 100
-            : null;
 
         const scenario      = _lastScenario || 'mid';
 
@@ -3359,7 +3403,6 @@ label.academic-row{cursor:pointer}
         // 근로소득공제(earnedDed)는 상단 공용 함수 사용 — 패키지 카드와 동일 산식
         const annualOpiRate  = payModel.annualOpiRate ?? 0;
         const monthlyOpiRate = payModel.monthlyOpiRate ?? 0;
-        const workR          = payModel.workR ?? 1;
         const annualGradeMul = ({ 'cl4-top':1.4, 'cl4-mid':1.2 })[_baseAnnualStatus] || 1;
         const simpleCalcMode = document.getElementById('bonusPanel')?.classList.contains('calc-simple');
         let _accPrevInput    = baseInput;
@@ -3390,10 +3433,7 @@ label.academic-row{cursor:pointer}
             _accPrevType   = payType;
             _accPrevAnnual = annualPay;
 
-            const fallbackMonths = i === 0 ? _baseWorkMonths : 12;
-            const workMonths = simpleCalcMode
-                ? Math.round(workR * 12)   // 간편: 단일 근무개월을 3개년 전체 동일 적용
-                : (i === 0 ? _baseWorkMonths : (_yearWorkMonths[yr] ?? fallbackMonths));
+            const workMonths = yearWorkMonths(yr);
             const yearWorkR = Math.max(0, Math.min(12, workMonths)) / 12;
             const earnedPay = annualPay * yearWorkR;
 
@@ -3406,25 +3446,11 @@ label.academic-row{cursor:pointer}
             const _academicOnYr = !!academicYears[yr];
             const _spWorkR      = _academicOnYr ? Math.min(12, workMonths + (12 - workMonths) / 2) / 12 : yearWorkR;
             const spPreYear  = annualPay * (yearModel.specialRates[_accumDept] || 0) * _spWorkR * yearGradeMul;
-            const bonusPreYear = Math.max(0, opiPreYear + spPreYear);
             // 근무개월수는 '성과급 반영'용 → 급여(연봉)는 항상 원 연봉(만근) 기준으로 표기/계산
             const salaryTaxBase = Math.max(0, annualPay - earnedDed(annualPay) - 150);
-            const totalIncome = annualPay + bonusPreYear;
-            const totalTaxBase = Math.max(0, totalIncome - earnedDed(totalIncome) - 150);
             const salaryIncomeTax = taxOf(salaryTaxBase);
-            const totalIncomeTax = taxOf(totalTaxBase);
-            const isFlatAcc = (getTaxScheme() === 'flat');
-            const bonusTax = isFlatAcc ? bonusPreYear * 0.209 : Math.max(0, totalIncomeTax - salaryIncomeTax);
-            const yearBonusEffRate = manualEffRate ?? (isFlatAcc ? 0.209 : (bonusPreYear > 0 ? Math.min(bonusTax / bonusPreYear, 0.70) : 0));
-
-            const opi        = Math.round(opiPreYear * (1 - yearBonusEffRate));
-
-            const spPost     = spPreYear > 0 ? spPreYear * (1 - yearBonusEffRate) : 0;
-
-            const shares  = Math.floor(spPost * 10000 / stockPx) || 0;
-
-            const stVal   = Math.round(shares * stockPx / 10000);
-
+            const settled = settleBonus(annualPay, opiPreYear, spPreYear, stockPx);
+            const { opi, shares, stVal } = settled;
             // 연봉 세후 (간략 추정): 소득세(누진) + 4대보험 기본 공제만
             var _gp = annualPay;
             var _salTax = salaryIncomeTax;                                             // 소득세(지방세 포함)
@@ -3432,7 +3458,7 @@ label.academic-row{cursor:pointer}
             var _salNet = Math.round(_gp - _salTax - _salNps - _gp * (HEALTH_RATE + EMP_RATE));
             var _opiPre = Math.round(opiPreYear);                 // OPI 세전
             var _spPre  = Math.round(spPreYear);                  // 자사주 세전(연도별 영익/패널티 반영)
-            years.push({ year: yr, sal: annualPay, annualPay, salNet: _salNet, payInput, payType, auto, ov, editable: i > 0, workMonths, bonusEffRate:yearBonusEffRate, opi, opiPre: _opiPre, spPre: _spPre, shares, stVal });
+            years.push({ year: yr, sal: annualPay, annualPay, salNet: _salNet, payInput, payType, auto, ov, editable: i > 0, workMonths, bonusEffRate:settled.rate, opi, opiPre: _opiPre, spPre: _spPre, shares, stVal });
 
         }
 
@@ -3532,7 +3558,7 @@ label.academic-row{cursor:pointer}
         if (nameEl) nameEl.textContent = {mem:'메모리',com:'공통',fnd:'파운드리',lsi:'S.LSI'}[_accumDept];
         document.querySelectorAll('[data-hero-3yr]').forEach(el => {
             const card = el.closest('[data-result-dept]');
-            el.textContent = card && card.dataset.resultDept !== _accumDept ? '—' : fmtM(totNet);
+            el.textContent = card && card.dataset.resultDept !== _accumDept ? '—' : fmtM(totOpi + totStV);
         });
 
         // 연도별 성과급(세후) 가로 막대그래프
@@ -3581,14 +3607,10 @@ label.academic-row{cursor:pointer}
 
     // salaryGrowth 변경 시 재계산
 
-    document.getElementById('salaryGrowth').addEventListener('input', calcAccum);
-
     document.getElementById('salaryGrowth').addEventListener('input', function() {
         const focusedYear = getFocusedYear();
-        if (!document.getElementById('bonusPanel')?.classList.contains('calc-simple')) {
-            applyFocusedCompInputs(focusedYear);
-            calculate();
-        }
+        if (!isSimpleMode()) applyFocusedCompInputs(focusedYear);
+        calculate();
     });
 
     document.getElementById('mySalary').addEventListener('input', function() {
@@ -3674,8 +3696,7 @@ label.academic-row{cursor:pointer}
 
     // 누적 시작연도(=accum과 동일 규칙)로 연도별 버튼 생성
     (function initAcademicYears() {
-        const now = new Date();
-        const sy = (now >= new Date(now.getFullYear(), 0, 30)) ? now.getFullYear() : now.getFullYear() - 1;
+        const sy = 2026;
         const cont = document.getElementById('academicYearBtns');
         if (!cont) return;
         cont.innerHTML = '';
@@ -3865,7 +3886,7 @@ label.academic-row{cursor:pointer}
             _basePayType = state.a?.basePay === 'monthly' ? 'monthly' : 'annual';
             _baseAnnualStatus = ['cl4-top','cl4-mid','cl4-low','cl3','cl2'].includes(state.a?.baseStatus)
                 ? state.a.baseStatus
-                : 'cl2';
+                : (document.getElementById('myStatus').value === 'monthly' ? 'cl2' : document.getElementById('myStatus').value);
             _baseWorkMonths = Number.isFinite(Number(state.a?.baseMonths))
                 ? Math.max(0, Math.min(12, Number(state.a.baseMonths)))
                 : 12;
