@@ -958,7 +958,7 @@ label.academic-row{cursor:pointer}
         <div class="group-label">세금 체계</div>
         <div class="tax-seg" role="group" aria-label="세금 체계 선택">
             <button class="active" id="tsProg" type="button" aria-pressed="true" onclick="setTaxScheme('prog')">누진세 (한국 기준)</button>
-            <button id="tsFlat" type="button" aria-pressed="false" onclick="setTaxScheme('flat')">단일세율 20.9% (외국인)</button>
+            <button id="tsFlat" type="button" aria-pressed="false" onclick="setTaxScheme('flat')">단일세율 (외국인)</button>
         </div>
         <div class="tax-scheme-note" id="taxSchemeNote"></div>
     </div>
@@ -1203,13 +1203,19 @@ label.academic-row{cursor:pointer}
             <b>누진세 (한국 기준)</b>
             <ul>
                 <li>연봉 위에 성과급을 얹어 2026년 종합소득세 8단계 누진세율(6~45%, 지방소득세 10% 포함 시 ×1.1)로 한계 세액을 계산합니다.</li>
-                <li>여기에 4대보험 본인부담(국민연금 4.75%·상한 7,908만/년, 건강보험 3.595%, 장기요양, 고용보험 0.9%)을 추가로 공제합니다.</li>
+                <li>이 세율은 연말정산까지 끝난 최종 세율입니다. 2027년 세율표 변경은 확인되지 않아 2026년 표를 씁니다.</li>
             </ul>
-            <b>단일세율 20.9% (외국인)</b>
+            <b>단일세율 (외국인)</b>
             <ul>
-                <li>외국인 근로자는 성과급(근로소득)에 19% 단일세율을 선택할 수 있고, 지방소득세 10%를 더하면 소득세는 실효 20.9%입니다.</li>
-                <li>소득공제·비과세·세액공제는 적용하지 않지만, 4대보험은 누진세와 동일하게 공제됩니다. 고소득일수록 누진세보다 유리합니다.</li>
-                <li>실효세율을 직접 입력하면 선택한 세금 체계와 무관하게 그 값이 우선 적용됩니다.</li>
+                <li>외국인 근로자는 단일세율을 선택할 수 있습니다. 지방소득세를 더해 2026년 소득은 20.9%, 2027년 소득부터는 23.1%입니다. 2026년 성과급은 2027년에 받으므로 23.1%입니다.</li>
+                <li>소득공제·비과세·세액공제는 적용하지 않지만 보험료는 똑같이 냅니다. 소득이 낮으면 누진세가 더 유리할 수 있습니다.</li>
+                <li>실효세율을 직접 입력하면 최종 세율만 바뀝니다. OPI2 원천징수 49.5%와 지급 주수는 그대로입니다.</li>
+            </ul>
+            <b>OPI2 원천징수와 환급</b>
+            <ul>
+                <li>OPI2는 세금 체계와 상관없이 49.5%와 보험료를 먼저 떼고, 남은 금액으로 자사주를 지급합니다.</li>
+                <li>최종 세율보다 더 낸 세금은 다음 해 연말정산에서 현금으로 돌려받습니다. 2026년 성과급은 2028년 2월경입니다.</li>
+                <li>2028년 이후도 같은 방식과 2027년 요율이 이어진다고 가정합니다. 근거: <a href="https://www.segye.com/newsView/20261007515197" target="_blank" rel="noopener">세계일보</a> · <a href="https://www.mediawatch.kr/news/article.html?no=261299" target="_blank" rel="noopener">미디어워치</a> · <a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=292831" target="_blank" rel="noopener">조세특례제한법</a></li>
             </ul>
             <span style="color:var(--mute);font-size:12px;">※ 단순 참고용 계산입니다. 실제 세액·4대보험·정산 결과와 다를 수 있습니다.</span>
         </div>
@@ -1265,17 +1271,18 @@ label.academic-row{cursor:pointer}
 
             <div class="cs-wrap">
 
-                <div class="cs-head">⑤ 세후 실수령액 <span style="font-size:12px;font-weight:400;color:var(--sub);">(2026 누진세 + 4대보험)</span></div>
+                <div class="cs-head">⑤ 세후 실수령액 <span style="font-size:12px;font-weight:400;color:var(--sub);">(최종 세율 + 연말정산 환급)</span></div>
 
                 <div class="cs-fml-desc"><b>누진세:</b> 과표 구간별로 세율이 달라서, 도달한 구간까지 쪼개서 세금 계산 후 합산<br>
 
                 <b>실효세율(누진 평균):</b> 성과급 세금 ÷ 성과급 세전 × 100<br>
 
-                <b>4대보험 (2026 본인부담):</b><br>
-                &nbsp;&nbsp;• <b>국민연금</b> 4.75% <span style="color:var(--mute);">— 기준소득월액 상한 7,908만/년 (고소득은 추가 0원)</span><br>
-                &nbsp;&nbsp;• <b>건강보험</b> 3.595% + <b>장기요양</b>(건보료×13.14%) <span style="color:var(--yellow);">— 다음해 정산·12개월 분납</span><br>
-                &nbsp;&nbsp;• <b>고용보험</b> 0.9%<br>
-                <span style="color:var(--mute);font-size:12px;">※ 국민연금·고용보험은 지급 시 원천공제 / 건보·장기요양은 다음해 정산</span></div>
+                <b>OPI1 현금:</b> 실효세율만 적용<br>
+                <b>OPI2 자사주:</b> 49.5%와 보험료를 먼저 떼고, 남은 금액으로 주식 지급<br>
+                <b>2027년 보험료 (본인부담):</b><br>
+                &nbsp;&nbsp;• <b>건강보험</b> 3.595% + <b>장기요양</b>(건보료×13.90%)<br>
+                &nbsp;&nbsp;• <b>고용보험</b> 1.0%<br>
+                <span style="color:var(--mute);font-size:12px;">※ 국민연금, OPI1 보험료, 자율 기부금은 계산에서 제외</span></div>
 
                 <div class="cs-fml" id="f1-step5-fml">
 
@@ -1295,7 +1302,7 @@ label.academic-row{cursor:pointer}
 
                     <b>OPI 세후:</b> <strong id="f1-post" style="color:var(--green)">—원</strong><br>
 
-                    <b>내년 건보:</b> <span id="f1-health" style="color:var(--yellow);">—</span> <span style="font-size:12px;color:var(--mute);">(월 <span id="f1-health-mo">—</span>, 12개월 분납)</span>
+                    <b>OPI2 연말정산 환급:</b> OPI2 세전 × (49.5% − 실효세율) = <strong id="f1-refund" style="color:var(--green)">—</strong>
 
                 </div>
 
@@ -1379,7 +1386,7 @@ label.academic-row{cursor:pointer}
 
                 <div class="cs-head">⑥ 내 자사주 수량 도출</div>
 
-                <div class="cs-fml-desc" id="f2-step6-desc"><b>공식:</b> [내 연봉 × 최종 지급률 × 세금제외 × 근무비율] ÷ 주식 기준가</div>
+                <div class="cs-fml-desc" id="f2-step6-desc"><b>공식:</b> [내 연봉 × 최종 지급률 × (1 − 원천징수 49.5% − 보험료) × 근무비율] ÷ 주식 기준가</div>
 
                 <div id="f2-step6-rows"></div>
 
@@ -1632,7 +1639,7 @@ label.academic-row{cursor:pointer}
         calculatePsu();
     }
 
-    // ===== [4단계] 2026 누진세율 + 건보 =====
+    // ===== TAX-CORE:START (순수 계산 — tests/tax.test.js가 이 구간을 그대로 읽어 검사) =====
 
     // 2026 종합소득세 8단계 누진세율 (소득세 + 지방소득세 10% 포함)
 
@@ -1658,15 +1665,23 @@ label.academic-row{cursor:pointer}
 
     ];
 
-    const HEALTH_RATE = 0.040674;  // 건보 + 장기요양 본인부담 (성과급 세전 총액의 4.0674%)
-    // 4대보험 (성과급 원천공제) — 2026 기준 본인부담
-    const NPS_RATE = 0.0475;          // 국민연금 4.75% (2026: 9.5%÷2)
-    const NPS_CAP_YR = 7908;          // 국민연금 기준소득월액 상한 659만/월 = 7,908만/년 (2026.7~)
-    const EMP_RATE = 0.009;           // 고용보험 0.9% (근로자 실업급여분)
-    const HEALTH_ONLY_RATE = 0.03595; // 건강보험 3.595% (2026: 7.19%÷2)
-    const LTC_OF_HEALTH = 0.1314;     // 장기요양 = 건강보험료 × 13.14% (0.9448%÷7.19%)
+    const NPS_CAP_YR = 7908;          // 국민연금 기준소득월액 상한 659만/월 = 7,908만/년 (2026.7~2027.6)
+    const OPI2_WITHHOLD = 0.495;      // OPI2 일괄 원천징수: 소득세 45% + 지방소득세 4.5%
 
+    // 소득을 받은 해 기준 근로자 부담률. 2028년 이후는 확정 전이라 2027년 값을 유지
+    //   flat = 외국인 단일세율 + 지방소득세 10% (조세특례제한법 제18조의2: 2027년 소득부터 19% → 21%)
+    //   ltc  = 건강보험료 대비 장기요양 비율
+    function ratesFor(year) {
+        return year <= 2026
+            ? { flat: 0.209, nps: 0.0475, emp: 0.009, health: 0.03595, ltc: 0.1314 }
+            : { flat: 0.231, nps: 0.05,   emp: 0.010, health: 0.03595, ltc: 0.1390 };
+    }
 
+    // 성과급에서 떼는 보험료율 (건강 + 장기요양 + 고용)
+    function bonusInsRate(year) {
+        const r = ratesFor(year);
+        return r.health * (1 + r.ltc) + r.emp;
+    }
 
     // 누진세 = (베이스+추가) 전체 세액 − 베이스만의 세액 = 추가분 세금
 
@@ -1725,6 +1740,34 @@ label.academic-row{cursor:pointer}
         const totalTaxBase  = Math.max(0, totalIncome - earnedDed(totalIncome) - 150);
         return Math.max(0, taxOf(totalTaxBase) - taxOf(salaryTaxBase));
     }
+
+    // 성과급 정산 (만원). year = 성과 연도, 지급과 과세는 다음 해
+    //   OPI1: 최종 세율만 적용
+    //   OPI2: 49.5%와 보험료를 먼저 떼고 남은 금액으로 1주 단위 주식 지급, 최종 세율과의 차액은 연말정산에서 환급
+    function settleBonusCore({ year, annualPay, opiPre, spPre, stockPx, scheme, overridePct }) {
+        const r = ratesFor(year + 1);
+        const bonusPre = Math.max(0, opiPre + spPre);
+        const autoRate = scheme === 'flat' ? r.flat
+            : bonusPre > 0 ? Math.min(bonusTaxDeducted(annualPay, bonusPre) / bonusPre, 0.70) : 0;
+        const rate = Number.isFinite(overridePct) && overridePct > 0 ? overridePct / 100 : autoRate;
+        const opi = Math.round(opiPre * (1 - rate));
+        const sp = Math.max(0, spPre);
+        const withheld = sp * OPI2_WITHHOLD;
+        const health = sp * r.health, ltc = health * r.ltc, emp = sp * r.emp;
+        const insurance = health + ltc + emp;
+        const shares = Math.floor((sp - withheld - insurance) * 10000 / stockPx) || 0;
+        const stVal = Math.round(shares * stockPx / 10000);
+        const refund = Math.round(sp * (OPI2_WITHHOLD - rate)); // 음수면 추가 납부
+        return { rate, autoRate, opi, withheld, health, ltc, emp, insurance, shares, stVal, refund, total: opi + stVal + refund };
+    }
+
+    // 연봉 세후 (간략 추정): 소득세 + 4대보험 기본 공제만
+    function salaryNet(year, pay, scheme) {
+        const r = ratesFor(year);
+        const tax = scheme === 'flat' ? pay * r.flat : taxOf(Math.max(0, pay - earnedDed(pay) - 150));
+        return Math.round(pay - tax - Math.min(pay, NPS_CAP_YR) * r.nps - pay * bonusInsRate(year));
+    }
+    // ===== TAX-CORE:END =====
 
     function setSign(id, sign) {
 
@@ -1813,19 +1856,24 @@ label.academic-row{cursor:pointer}
         return year <= 2026 ? base : (_avgSalOv[year] ?? base * growthFactorForYear(year));
     }
 
-    // 주식은 1주 단위로만 지급되므로 버림한 주수로 평가
-    function settleBonus(annualPay, opiPre, spPre, stockPx) {
-        const override = Number(document.getElementById('taxOverride')?.value);
-        const bonusPre = Math.max(0, opiPre + spPre);
-        let rate = 0;
-        if (Number.isFinite(override) && override > 0) rate = override / 100;
-        else if (getTaxScheme() === 'flat') rate = 0.209;
-        else if (bonusPre > 0) rate = Math.min(bonusTaxDeducted(annualPay, bonusPre) / bonusPre, 0.70);
-        const opi = Math.round(opiPre * (1 - rate));
-        const spPost = spPre > 0 ? spPre * (1 - rate) : 0;
-        const shares = Math.floor(spPost * 10000 / stockPx) || 0;
-        const stVal = Math.round(shares * stockPx / 10000);
-        return { rate, opi, spPost, shares, stVal };
+    // 화면의 세금 설정을 읽어 정산
+    function settleBonus(year, annualPay, opiPre, spPre, stockPx) {
+        return settleBonusCore({
+            year, annualPay, opiPre, spPre, stockPx,
+            scheme: getTaxScheme(),
+            overridePct: Number(document.getElementById('taxOverride')?.value)
+        });
+    }
+
+    function opi2NetLabel(year) {
+        return `(1 − 원천징수 49.5% − 보험료 ${(bonusInsRate(year + 1) * 100).toFixed(2)}%)`;
+    }
+
+    // 환급 시점: 지급 다음 해 2월 (묶음 연도는 연도를 특정하지 않음)
+    function refundWhen(year) {
+        return year >= 2029
+            ? L('지급 다음 해 2월경', 'around February of the year after payout')
+            : L(`${year + 2}년 2월경`, `around Feb ${year + 2}`);
     }
 
     function L(ko, en) {
@@ -2166,7 +2214,7 @@ label.academic-row{cursor:pointer}
 
         if (f1Pre2El) f1Pre2El.innerText = fmtMoney(opiPre);
 
-        // f1-tax, f1-post, f1-health는 forEach 이후에 메모리 기준값으로 채움
+        // f1-tax, f1-post, f1-refund는 forEach 이후에 메모리 기준값으로 채움
 
         document.getElementById('f1-cap-label').textContent = salaryType === 'monthly' ? '(최대 상한선 700%)' : '(최대 상한선 50%)';
 
@@ -2192,9 +2240,9 @@ label.academic-row{cursor:pointer}
 
         if (step6desc) step6desc.innerHTML = (salaryType === 'monthly'
 
-            ? '<b>공식:</b> [월급여 × 최종 지급률(비연봉제 환산) × 세금제외 × 근무비율] ÷ 주식 기준가'
+            ? '<b>공식:</b> [월급여 × 최종 지급률(비연봉제 환산) × ' + opi2NetLabel(Number(document.getElementById('targetYear').value)) + ' × 근무비율] ÷ 주식 기준가'
 
-            : '<b>공식:</b> [내 연봉 × 최종 지급률 × 세금제외 × 근무비율] ÷ 주식 기준가') + mulSuffix;
+            : '<b>공식:</b> [내 연봉 × 최종 지급률 × ' + opi2NetLabel(Number(document.getElementById('targetYear').value)) + ' × 근무비율] ÷ 주식 기준가') + mulSuffix;
 
 
 
@@ -2365,69 +2413,24 @@ label.academic-row{cursor:pointer}
 
 
 
-            // ===== 누진세 + 건보 계산 (사업부별) =====
+            // ===== 세금·보험료·주식·환급 (사업부별) =====
 
             const taxBase    = mySalary;
-
             const totalPre   = opiPre + spPre;
+            const labelYear  = Number(document.getElementById('targetYear').value);
+            const settled    = settleBonus(labelYear, taxBase, opiPre, spPre, stockPrice);
 
-            const isFlatScheme = (getTaxScheme() === 'flat');
-            const FLAT_TAX_RATE = 20.9; // 외국인 단일세율 19% + 지방소득세 10%
+            const effTaxRate     = settled.rate * 100;
+            const autoEffTaxRate = settled.autoRate * 100;
+            const incomeTax      = totalPre * settled.rate;     // 연말정산까지 끝난 최종 세금
+            const localTax       = incomeTax / 11;              // 지방소득세 (소득세의 10%)
+            const nationalIncomeTax = incomeTax - localTax;     // 소득세(지방세 제외)
+            const opi1Ins        = opiPre * bonusInsRate(labelYear + 1); // 안내용: 합계에서 빼지 않음
 
-            const incomeTaxAuto = isFlatScheme ? totalPre * (FLAT_TAX_RATE / 100) : bonusTaxDeducted(taxBase, totalPre);
-
-            const healthIns  = totalPre * HEALTH_RATE;
-
-            const totalTaxAndIns = incomeTaxAuto + healthIns;
-
-            const autoEffTaxRate = isFlatScheme ? FLAT_TAX_RATE : (totalPre > 0 ? Math.min(incomeTaxAuto / totalPre, 0.70) * 100 : 0);
-
-
-
-            // 세율 오버라이드 처리
-
-            const __taxEl = document.getElementById('taxOverride');
-
-            const __ovStr = __taxEl ? __taxEl.value.trim() : '';
-
-            const __hasOv = __ovStr !== '' && !isNaN(+__ovStr) && +__ovStr > 0;
-
-            const effTaxRate  = __hasOv ? +__ovStr : autoEffTaxRate;
-
-            const incomeTax   = totalPre * effTaxRate / 100;
-
-            // 4대보험 상세 (2026) — 국민연금 보수월액 상한 적용
-            const npsBase = Math.max(0, Math.min(taxBase + totalPre, NPS_CAP_YR) - Math.min(taxBase, NPS_CAP_YR));
-            const nationalPension = npsBase * NPS_RATE;     // 국민연금 (상한 반영)
-            const employmentIns = totalPre * EMP_RATE;      // 고용보험
-            const healthOnly = totalPre * HEALTH_ONLY_RATE; // 건강보험(장기요양 제외)
-            const ltcIns = healthOnly * LTC_OF_HEALTH;      // 장기요양
-            const localTax = incomeTax / 11;                // 지방소득세 (소득세의 10%)
-            const nationalIncomeTax = incomeTax - localTax; // 소득세(지방세 제외)
-            const sourceDeduct = incomeTax + nationalPension + employmentIns; // 원천공제 합 (건보는 내년정산)
-            const netAfterSource = totalPre - sourceDeduct; // 원천공제 후
-            const npsCapReached = (taxBase >= NPS_CAP_YR);
-
-
-
-            // OPI / 특별성과급 세금 비율 배분
-
-            const opiShare    = totalPre > 0 ? opiPre / totalPre : 0;
-
-            const spShare     = totalPre > 0 ? spPre  / totalPre : 0;
-
-            const settled      = settleBonus(taxBase, opiPre, spPre, stockPrice);
-
-            const opiTaxLocal = incomeTax * opiShare;
-
-            const spTax       = incomeTax * spShare;
-
+            const opiTaxLocal  = opiPre * settled.rate;
             const opiPostLocal = settled.opi;
-
-            // 자사주 평가액 = 지급 주수(버림) × 기준가
-            const spPost       = settled.stVal;
-
-            const effectiveRate = totalPre > 0 ? (totalTaxAndIns / totalPre * 100) : 0;
+            const spPost       = settled.stVal;                 // 지급 주수(버림) × 기준가
+            const refund       = settled.refund;
 
             // 패키지 카드 표시용으로 opiPost를 사업부별 값으로 덮어쓰기 (메모리 기준)
 
@@ -2451,7 +2454,7 @@ label.academic-row{cursor:pointer}
 
                 window.__memOpiPost   = opiPostLocal;
 
-                window.__memHealthIns = healthIns;
+                window.__memSettled   = settled;
 
                 window.__memTaxBase   = taxBase;
 
@@ -2475,10 +2478,11 @@ label.academic-row{cursor:pointer}
 
 
 
-            const yrSel = document.getElementById('targetYear').value;
-            const yrLbl = yearLabel(Number(yrSel));
-            const netTotal = opiPostLocal + spPost;
-            const cashPct = netTotal > 0 ? opiPostLocal / netTotal * 100 : 0;
+            const yrLbl = yearLabel(labelYear);
+            const netTotal = settled.total;
+            const cashPct = netTotal > 0 ? Math.max(0, opiPostLocal + refund) / netTotal * 100 : 0;
+            const refundLbl = refund < 0 ? L('연말정산 추가 납부(예상)', 'Extra tax at year-end (est.)') : L('연말정산 환급(예상)', 'Year-end refund (est.)');
+            const refundAt = refundWhen(labelYear);
             const neg = v => '−' + fmtMoney(v).replace('−','');
             const chev = '<span class="deduct-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>';
 
@@ -2489,9 +2493,11 @@ label.academic-row{cursor:pointer}
                         <p class="hero-label" data-noi18n>${L(`${yrLbl} 예상 성과급 실수령 · ${DEPT_NAMES[dept.id][0]}`, `${yrLbl} bonus take-home · ${DEPT_NAMES[dept.id][1]}`)}</p>
                         <p class="hero-value">${fmtMoney(netTotal)}</p>
                         <div class="hero-sub">
+                            <span><span data-noi18n>${L('지급 시', 'At payout')}</span> <strong>${fmtMoney(opiPostLocal + spPost)}</strong></span>
                             <span>현금 <strong>${fmtMoney(opiPostLocal)}</strong></span>
                             <span>자사주 <strong>${fmt(totalShares)}주</strong><span class="hero-amt"> (${fmtMoney(spPost)})</span></span>
                         </div>
+                        ${refund !== 0 ? `<div class="hero-sub"><span><span data-noi18n>${refundLbl}</span> <strong>${fmtMoney(refund)}</strong> <span data-noi18n>· ${refundAt}</span></span></div>` : ''}
                     </div>
                     <div class="hero-badges">
                         <div><div class="mini-stat-lbl">세전 합계</div><div class="mini-stat-val">${fmtMoney(opiPre + spPre)}</div></div>
@@ -2502,7 +2508,7 @@ label.academic-row{cursor:pointer}
                 <div class="split-bar-wrap">
                     <div class="split-bar">${netTotal > 0 ? `<i class="seg-cash" style="width:${cashPct.toFixed(1)}%"></i><i class="seg-stock" style="width:${(100 - cashPct).toFixed(1)}%"></i>` : ''}</div>
                     <div class="split-legend">
-                        <span><i class="dot seg-cash"></i><span data-noi18n>${L(`OPI1 현금 · 순 성과급의 ${cashPct.toFixed(1)}%`, `OPI1 Cash · ${cashPct.toFixed(1)}% of net bonus`)}</span></span>
+                        <span><i class="dot seg-cash"></i><span data-noi18n>${L(`현금(OPI1 + 환급) · 순 성과급의 ${cashPct.toFixed(1)}%`, `Cash (OPI1 + refund) · ${cashPct.toFixed(1)}% of net bonus`)}</span></span>
                         <span><i class="dot seg-stock"></i><span data-noi18n>${L(`OPI2 자사주 · ${(netTotal > 0 ? 100 - cashPct : 0).toFixed(1)}%`, `OPI2 Stock · ${(netTotal > 0 ? 100 - cashPct : 0).toFixed(1)}%`)}</span></span>
                     </div>
                 </div>
@@ -2524,11 +2530,16 @@ label.academic-row{cursor:pointer}
                         <div>
                             <div class="comp-top"><span class="comp-name">OPI2 자사주</span><span class="comp-rate">${(dispRateEff*100).toFixed(1)}%</span></div>
                             <div class="kv"><span>세전</span><b>${fmtMoney(spPre)}</b></div>
-                            <div class="kv"><span>원천징수 세액</span><b class="neg">${neg(spTax)}</b></div>
+                            <div class="kv"><span data-noi18n>${L('원천징수 49.5%', '49.5% withholding')}</span><b class="neg">${neg(settled.withheld)}</b></div>
+                            <div class="kv"><span data-noi18n>${L('건강·장기요양·고용보험', 'Health, care, employment ins.')}</span><b class="neg">${neg(settled.insurance)}</b></div>
                             ${academicOn ? `<div class="acad-note">학술연수 반영 <span>(학술 ${(+academicMonths.toFixed(1))}/12)</span></div>` : ''}
                         </div>
-                        <div class="kv kv-total"><span>세후 주식</span><b>${fmtMoney(spPost)}</b></div>
-                        <div class="acad-note" data-noi18n>${L('주식은 1주 단위 지급 (남는 금액 제외)', 'Whole shares only (the fraction is dropped).')}</div>
+                        <div>
+                            <div class="kv kv-total"><span data-noi18n>${L('지급 주식', 'Stock received')}</span><b>${fmtMoney(spPost)}</b></div>
+                            <div class="acad-note" data-noi18n>${L('주식은 1주 단위 지급 (남는 금액 제외)', 'Whole shares only (the fraction is dropped).')}</div>
+                            ${refund !== 0 ? `<div class="kv kv-total"><span data-noi18n>${refundLbl}</span><b>${fmtMoney(refund)}</b></div>
+                            <div class="acad-note" data-noi18n>${L(`현금 · ${refundAt} · 49.5%와 최종 세율 ${effTaxRate.toFixed(1)}%의 차액`, `Cash · ${refundAt} · 49.5% minus your final rate of ${effTaxRate.toFixed(1)}%`)}</div>` : ''}
+                        </div>
                     </div>
                 </div>
                 <div class="vest-wrap">
@@ -2542,8 +2553,8 @@ label.academic-row{cursor:pointer}
                 </div>
                 <details class="deduct-box"${window.__deductOpen ? ' open' : ''} ontoggle="window.__deductOpen=this.open">
                     <summary>
-                        <span><span class="deduct-sum-title">공제 상세</span><span class="deduct-sum-sub">${+document.getElementById('taxOverride')?.value > 0 ? `<span>직접 입력 세율</span> ${+document.getElementById('taxOverride').value}%` : '소득세+4대보험'}</span></span>
-                        <span class="deduct-sum-right"><span class="deduct-total">${fmtMoney(sourceDeduct + healthIns).replace('−','')}</span>${chev}</span>
+                        <span><span class="deduct-sum-title">공제 상세</span><span class="deduct-sum-sub">${+document.getElementById('taxOverride')?.value > 0 ? `<span>직접 입력 세율</span> ${+document.getElementById('taxOverride').value}%` : `<span data-noi18n>${L('최종 소득세 + OPI2 보험료', 'Final income tax + OPI2 insurance')}</span>`}</span></span>
+                        <span class="deduct-sum-right"><span class="deduct-total">${fmtMoney(incomeTax + settled.insurance).replace('−','')}</span>${chev}</span>
                     </summary>
                     <div class="deduct-body">
                         <div class="deduct-groups">
@@ -2553,14 +2564,13 @@ label.academic-row{cursor:pointer}
                                 <div class="deduct-row"><span>지방소득세</span><b>${fmtMoney(localTax).replace('−','')}</b></div>
                             </div>
                             <div>
-                                <h3 class="deduct-group-h">사회보험</h3>
-                                <div class="deduct-row"><span>건강보험</span><b>${fmtMoney(healthOnly).replace('−','')}</b></div>
-                                <div class="deduct-row"><span>고용보험</span><b>${fmtMoney(employmentIns).replace('−','')}</b></div>
-                                <div class="deduct-row"><span>장기요양</span><b>${fmtMoney(ltcIns).replace('−','')}</b></div>
-                                <div class="deduct-row"><span>국민연금${npsCapReached ? ' <em>상한도달</em>' : ''}</span><b>${fmtMoney(nationalPension).replace('−','')}</b></div>
+                                <h3 class="deduct-group-h" data-noi18n>${L('사회보험 (OPI2)', 'Social insurance (OPI2)')}</h3>
+                                <div class="deduct-row"><span>건강보험</span><b>${fmtMoney(settled.health).replace('−','')}</b></div>
+                                <div class="deduct-row"><span>고용보험</span><b>${fmtMoney(settled.emp).replace('−','')}</b></div>
+                                <div class="deduct-row"><span>장기요양</span><b>${fmtMoney(settled.ltc).replace('−','')}</b></div>
                             </div>
                         </div>
-                        <p class="deduct-note"><span>원천공제 후</span> <b>${fmtMoney(netAfterSource)}</b><br><span>건보·장기요양은 내년 정산 (12개월 분납) · 월</span> ${fmtMoney(healthIns/12).replace('−','')}</p>
+                        <p class="deduct-note" data-noi18n>${L(`OPI1 현금의 보험료(약 ${fmtMoney(opi1Ins)})와 국민연금, 자율 기부금은 빼지 않은 금액입니다.`, `Not subtracted: insurance on the OPI1 cash (about ₩${(opi1Ins / 100).toFixed(2)}M), national pension and voluntary donations.`)}</p>
                     </div>
                 </details>
             </div>`;
@@ -2621,7 +2631,7 @@ label.academic-row{cursor:pointer}
 
             <div class="cs-sub-row">
 
-                <span>${dept.name} ${salaryType === 'monthly' ? fmtMoney(myMonthly)+'/월' : fmtMoney(mySalary)} × ${(dispRateEff*100).toFixed(1)}% × ${academicOn ? `학술 ${(+academicMonths.toFixed(1))}/12` : '근무비율'} × 세금제외 ÷ ${fmt(stockPrice/10000)}만 = <strong>${fmt(totalShares)}주</strong></span>
+                <span>${dept.name} ${salaryType === 'monthly' ? fmtMoney(myMonthly)+'/월' : fmtMoney(mySalary)} × ${(dispRateEff*100).toFixed(1)}% × ${academicOn ? `학술 ${(+academicMonths.toFixed(1))}/12` : '근무비율'} × ${opi2NetLabel(labelYear)} ÷ ${fmt(stockPrice/10000)}만 = <strong>${fmt(totalShares)}주</strong></span>
 
             </div>`;
 
@@ -2637,15 +2647,11 @@ label.academic-row{cursor:pointer}
 
         document.getElementById('f1-post').innerText = fmtMoney(window.__memOpiPost || 0);
 
-        const f1HealthEl = document.getElementById('f1-health');
+        const memSettled = window.__memSettled;
 
-        const f1HealthMoEl = document.getElementById('f1-health-mo');
+        const f1RefundEl = document.getElementById('f1-refund');
 
-        const memHealth = window.__memHealthIns || 0;
-
-        if (f1HealthEl)   f1HealthEl.innerText   = '−' + fmtMoney(memHealth).replace('−','');
-
-        if (f1HealthMoEl) f1HealthMoEl.innerText = fmtMoney(memHealth / 12).replace('−','');
+        if (f1RefundEl && memSettled) f1RefundEl.innerText = fmtMoney(memSettled.refund);
 
 
 
@@ -2834,8 +2840,8 @@ label.academic-row{cursor:pointer}
         if (note) {
             note.setAttribute('data-noi18n', '');
             note.textContent = s === 'flat'
-                ? L('외국인 단일세율 20.9%와 4대보험을 반영합니다.', 'Flat 20.9% foreign-worker tax rate plus 4 social insurances.')
-                : L('2026년 종합소득세 누진세율과 4대보험을 반영합니다.', '2026 Korean tax brackets plus 4 social insurances.');
+                ? L('외국인 단일세율: 2026년 소득 20.9%, 2027년부터 23.1%. OPI2는 49.5%를 먼저 떼고 차액을 연말정산에서 환급합니다.', 'Flat foreigner rate: 20.9% on 2026 income, 23.1% from 2027. OPI2 is withheld at 49.5% first; the difference comes back at year-end settlement.')
+                : L('2026년 누진세율 기준. OPI2는 49.5%를 먼저 떼고 차액을 연말정산에서 환급합니다.', '2026 Korean tax brackets. OPI2 is withheld at 49.5% first; the difference comes back at year-end settlement.');
         }
 
     };
@@ -3584,18 +3590,12 @@ label.academic-row{cursor:pointer}
             const _spWorkR      = _academicOnYr ? Math.min(12, workMonths + (12 - workMonths) / 2) / 12 : yearWorkR;
             const spPreYear  = annualPay * (yearModel.specialRates[_accumDept] || 0) * _spWorkR * yearGradeMul;
             // 근무개월수는 '성과급 반영'용 → 급여(연봉)는 항상 원 연봉(만근) 기준으로 표기/계산
-            const salaryTaxBase = Math.max(0, annualPay - earnedDed(annualPay) - 150);
-            const salaryIncomeTax = taxOf(salaryTaxBase);
-            const settled = settleBonus(annualPay, opiPreYear, spPreYear, stockPx);
-            const { opi, shares, stVal } = settled;
-            // 연봉 세후 (간략 추정): 소득세(누진) + 4대보험 기본 공제만
-            var _gp = annualPay;
-            var _salTax = salaryIncomeTax;                                             // 소득세(지방세 포함)
-            var _salNps = Math.min(_gp, NPS_CAP_YR) * NPS_RATE;                       // 국민연금(상한)
-            var _salNet = Math.round(_gp - _salTax - _salNps - _gp * (HEALTH_RATE + EMP_RATE));
+            const settled = settleBonus(yr, annualPay, opiPreYear, spPreYear, stockPx);
+            const { opi, shares, stVal, refund } = settled;
+            var _salNet = salaryNet(yr, annualPay, getTaxScheme());
             var _opiPre = Math.round(opiPreYear);                 // OPI 세전
             var _spPre  = Math.round(spPreYear);                  // 자사주 세전(연도별 영익/패널티 반영)
-            years.push({ year: yr, sal: annualPay, annualPay, salNet: _salNet, payInput, payType, auto, ov, editable: i > 0, workMonths, bonusEffRate:settled.rate, opi, opiPre: _opiPre, spPre: _spPre, shares, stVal });
+            years.push({ year: yr, sal: annualPay, annualPay, salNet: _salNet, payInput, payType, auto, ov, editable: i > 0, workMonths, bonusEffRate:settled.rate, opi, opiPre: _opiPre, spPre: _spPre, shares, stVal, refund, bonusNet: settled.total });
 
         }
 
@@ -3617,10 +3617,12 @@ label.academic-row{cursor:pointer}
 
         const totStV    = years.reduce((s,y) => s + y.stVal,  0);
 
+        const totRefund = years.reduce((s,y) => s + y.refund, 0);
+
         const totShares = years.reduce((s,y) => s + y.shares, 0);
 
         const sumsPre   = years.map(y => y.sal + y.opiPre + y.spPre);
-        const sumsNet   = years.map(y => y.salNet + y.opi + y.stVal);
+        const sumsNet   = years.map(y => y.salNet + y.bonusNet);
         const totPre    = sumsPre.reduce((a,b) => a + b, 0);
         const totNet    = sumsNet.reduce((a,b) => a + b, 0);
 
@@ -3635,12 +3637,14 @@ label.academic-row{cursor:pointer}
             + years.map(y => `<th class="ayr${y.year === focused ? ' yr-focus' : ''}" data-noi18n>${y.year}E</th>`).join('')
             + `<th class="atot" data-noi18n>${L('3년 합계', '3-yr total')}</th></tr>`;
 
-        const bonus = years.map(y => y.opi + y.stVal);
+        const bonus = years.map(y => y.bonusNet);
+        const totBonus = totOpi + totStV + totRefund;
         const bodyHtml =
               `<tr>${label('OPI 현금(세후)', 'OPI Cash (after-tax)')}${cellsOf(years.map(y => y.opi), totOpi, fmtM)}</tr>`
             + `<tr>${label('자사주(세후)', 'Treasury shares (after-tax)')}${cellsOf(years.map(y => y.stVal), totStV, fmtM)}</tr>`
             + `<tr class="subrow">${label('지급 주수', 'Shares granted')}${cellsOf(years.map(y => y.shares), totShares, fmt)}</tr>`
-            + `<tr class="bonus-row">${label('성과급 실수령 합계', 'Bonus take-home')}${cellsOf(bonus, totOpi + totStV, fmtM)}</tr>`
+            + `<tr>${label('연말정산 환급(예상)', 'Year-end refund (est.)')}${cellsOf(years.map(y => y.refund), totRefund, v => (v < 0 ? '−' : '') + fmtM(v))}</tr>`
+            + `<tr class="bonus-row">${label('성과급 실수령 합계', 'Bonus take-home')}${cellsOf(bonus, totBonus, fmtM)}</tr>`
             + `<tr>${label('연봉 (세전)', 'Annual salary (pre-tax)')}${cellsOf(years.map(y => y.sal), totSal, fmtM)}</tr>`
             + `<tr class="total-row">${label('총 연봉+성과급 (세후)', 'Total comp (after-tax)')}${cellsOf(sumsNet, totNet, fmtM)}</tr>`;
 
@@ -3667,22 +3671,22 @@ label.academic-row{cursor:pointer}
         if (nameEl) nameEl.textContent = {mem:'메모리',com:'공통',fnd:'파운드리',lsi:'S.LSI'}[_accumDept];
         document.querySelectorAll('[data-hero-3yr]').forEach(el => {
             const card = el.closest('[data-result-dept]');
-            el.textContent = card && card.dataset.resultDept !== _accumDept ? '—' : fmtM(totOpi + totStV);
+            el.textContent = card && card.dataset.resultDept !== _accumDept ? '—' : fmtM(totBonus);
         });
 
         // 연도별 성과급(세후) 가로 막대그래프
         (function(){
             var chEl = document.getElementById('accumChart');
             if (!chEl) return;
-            var bars = years.map(function(y){ return { yr:y.year, opi:y.opi, st:y.stVal, sum:y.opi+y.stVal }; });
-            var maxV = Math.max.apply(null, bars.map(function(b){ return b.sum; })) || 1;
+            var bars = years.map(function(y){ return { yr:y.year, cash:Math.max(0, y.opi + y.refund), st:y.stVal, sum:y.bonusNet }; });
+            var maxV = Math.max.apply(null, bars.map(function(b){ return Math.max(b.sum, b.st); })) || 1;
             var rows = bars.map(function(b){
                 return '<div class="bar-row"><span class="bar-yr">'+b.yr+'</span><div class="bar-track">'
-                  + '<i class="seg-cash" style="width:'+(b.opi/maxV*100).toFixed(2)+'%"></i>'
+                  + '<i class="seg-cash" style="width:'+(b.cash/maxV*100).toFixed(2)+'%"></i>'
                   + '<i class="seg-stock" style="width:'+(b.st/maxV*100).toFixed(2)+'%"></i></div>'
                   + '<span class="bar-val">'+fmtM(b.sum)+'</span></div>';
             }).join('');
-            chEl.innerHTML = '<div class="bar-chart"><div class="bar-chart-head" data-noi18n><span>' + L('연간 성과급 실수령', 'Annual bonus take-home') + '</span><span>' + L('현금 + 자사주 (연봉 제외)', 'Cash + stock (excl. salary)') + '</span>'
+            chEl.innerHTML = '<div class="bar-chart"><div class="bar-chart-head" data-noi18n><span>' + L('연간 성과급 실수령', 'Annual bonus take-home') + '</span><span>' + L('현금·환급 + 자사주 (연봉 제외)', 'Cash and refund + stock (excl. salary)') + '</span>'
                 + '</div>'
                 + rows + '</div>';
         })();
@@ -3699,8 +3703,8 @@ label.academic-row{cursor:pointer}
         const live = window.__price && !window.__price.failed && Number(window.__price.value) === Number(stockPx);
         const noteEl = document.getElementById('accumNote');
         if (noteEl) noteEl.textContent = L(
-            `${basis[0]} 전망, 연봉 상승률 ${growthPct}%, ${same ? `연 ${months[0]}개월` : `근무 ${months.join('·')}개월`} 근무, ${live ? '기준 주가' : '입력 주가'} ${fmt(stockPx)}원 기준. 부양가족·추가 공제는 제외됩니다.`,
-            `Based on ${basis[1]} forecast, ${growthPct}% annual raise, ${same ? `${months[0]} mo/yr` : `${months.join('/')} months`}, and ${live ? 'VWAP' : 'share price'} ₩${fmt(stockPx)}. Excludes personal tax credits and dependents.`);
+            `${basis[0]} 전망, 연봉 상승률 ${growthPct}%, ${same ? `연 ${months[0]}개월` : `근무 ${months.join('·')}개월`} 근무, ${live ? '기준 주가' : '입력 주가'} ${fmt(stockPx)}원 기준. 환급은 지급 다음 해에 받습니다. 부양가족·추가 공제는 제외됩니다.`,
+            `Based on ${basis[1]} forecast, ${growthPct}% annual raise, ${same ? `${months[0]} mo/yr` : `${months.join('/')} months`}, and ${live ? 'VWAP' : 'share price'} ₩${fmt(stockPx)}. Refunds arrive the year after payout. Excludes personal tax credits and dependents.`);
 
     }
 
@@ -4216,7 +4220,7 @@ label.academic-row{cursor:pointer}
 <!-- i18n: Korean/English toggle -->
 <script>
 (function(){
-  var DICT = {"파운드리·S.LSI는 6월 가정, 2028년은 전사 650조 가정입니다(2026/12/29).": "Foundry and S.LSI are June assumptions; 2028 assumes ₩650T company-wide (2026/12/29).", "숫자는 바로 수정할 수 있습니다.": "You can edit any number.", "DS 사업부 전망 · 발표 분기 비중 적용 · 단위:조": "DS division projection · released-quarter share · unit: tn", "전망": "projection", "전년비": "YoY", "600조원대 중반": "mid‑₩600Ts", "2027E 영업이익: FnGuide": "2027E operating profit: FnGuide", "컨센서스(뉴데일리 12/22 보도).": "consensus (reported by NewDaily, 12/22).", "2028E 영업이익: 시장 평균 대략치(한국경제 2026/12/29).": "2028E operating profit: approximate market average in the mid‑600‑trillion‑won range (Hankyung, 2026/12/29).", "† 표시: FnGuide Company Guide": "† marks: FnGuide Company Guide", "Naver API 키 연결 전에는 검증된 최근 기사 목록을 표시합니다.": "A checked list of recent articles is shown until the Naver API key is connected.", "금액은 억원 단위를 조원으로 환산했습니다.": "Amounts are converted to trillions of won.", "주식 기준가 (VWAP · 기준일": "Stock base price (VWAP · as of", "네이버 증권": "Naver Finance", "E·목표주가·투자의견: 네이버 증권": "E, target price and rating: Naver Finance", "목표주가·투자의견: 네이버 증권": "Target price and rating: Naver Finance", "세금 체계": "Tax scheme", "누진세 (한국 기준)": "Progressive (Korean)", "단일세율 20.9% (외국인)": "Flat 20.9% (foreigner)", "세금 체계 설명": "Tax scheme explained", "외국인 단일세율: 성과급 소득세를 20.9% (19% + 지방세 10%)로 적용하고, 4대보험은 동일하게 공제합니다.": "Foreigner flat rate: bonus income tax applied at 20.9% (19% + 10% local); the 4 social insurances are still deducted the same way.", "한국 누진세: 소득세 누진세율 + 4대보험 공제 (현행 기준).": "Korean progressive: progressive income tax + 4 social-insurance deductions (current default).", "연봉 위에 성과급을 얹어 2026년 종합소득세 8단계 누진세율(6~45%, 지방소득세 10% 포함 시 ×1.1)로 한계 세액을 계산합니다.": "The bonus is added on top of salary and taxed at the marginal rate across the 2026 8-tier income-tax brackets (6–45%, ×1.1 to include the 10% local tax).", "여기에 4대보험 본인부담(국민연금 4.75%·상한 7,908만/년, 건강보험 3.595%, 장기요양, 고용보험 0.9%)을 추가로 공제합니다.": "On top of that, the employee share of the 4 social insurances is deducted (national pension 4.75%, capped at 7,908만/yr; health 3.595%; long-term care; employment 0.9%).", "외국인 근로자는 성과급(근로소득)에 19% 단일세율을 선택할 수 있고, 지방소득세 10%를 더하면 소득세는 실효 20.9%입니다.": "Foreign employees may elect a flat 19% rate on bonus (employment) income; adding the 10% local tax makes the income tax an effective 20.9%.", "소득공제·비과세·세액공제는 적용하지 않지만, 4대보험은 누진세와 동일하게 공제됩니다. 고소득일수록 누진세보다 유리합니다.": "Income deductions, exemptions, and tax credits don't apply, but the 4 social insurances are deducted the same as under progressive tax — the higher the income, the more advantageous this is.", "실효세율을 직접 입력하면 선택한 세금 체계와 무관하게 그 값이 우선 적용됩니다.": "If you enter an effective tax rate manually, that value takes precedence regardless of the selected scheme.", "※ 단순 참고용 계산입니다. 실제 세액·4대보험·정산 결과와 다를 수 있습니다.": "※ For reference only. Actual tax, social insurance, and year-end settlement may differ.", "단일세율": "Flat", "누진세": "Progressive", "계산기 탭": "Calculator tabs", "계산 방식 선택": "Select calculation method", "자동": "Auto", "2026년부터 2028년까지 사업부 영업이익": "Division operating profit, 2026–2028", "최종 수령 패키지 사업부 선택": "Select division for final package", "SAMSUNG 성과급 시뮬레이터 Pro": "SAMSUNG Bonus Simulator Pro", "라이트 모드": "Light mode", "성과급 시뮬레이터 Pro": "Bonus Simulator Pro", "SAMSUNG 성과급 시뮬레이터": "SAMSUNG Bonus Simulator", "DS 부문 · OPI + 특별경영성과급": "DS Division · OPI + Special Management Incentive", "본 시뮬레이터는 단순 참고용이며, 공식적인 기준과 차이가 있을 수 있습니다. 실제 수령액과 다를 수 있습니다.": "This simulator is for reference only and may differ from official criteria. Actual payouts may vary.", "성과급 계산": "Bonus Calc", "PSU 계산": "PSU Calc", "현황": "Status", "삼성전자 영업이익 추이 (역대)": "Samsung Electronics operating profit trend (historical)", "단위: 조원": "Unit: trillion KRW", "※ 막대 길이 = 회사 전체 영업이익 · 색깔 = 부문별 · 단위 조원": "※ Bar length = total company operating profit · color = by division · unit: trillion KRW", "출처: 삼성전자 IR 공시 실적 · 적자는 좌측(빗금)": "Source: Samsung Electronics IR disclosed results · losses on the left (hatched)", "향후 컨센서스": "Forward consensus", "FnGuide/Naver 기준": "Based on FnGuide/Naver", "2026E 전사 OP": "2026E company-wide OP", "2027E 전사 OP": "2027E company-wide OP", "목표주가 평균": "Avg target price", "25개 추정기관": "25 estimating firms", "투자의견": "Investment opinion", "매수권역": "Buy zone", "전사 연결 컨센서스": "Company-wide consolidated consensus", "매출액": "Revenue", "영업이익": "Operating profit", "당기순이익": "Net income", "증권사별 목표주가": "Target price by brokerage", "증권사": "Brokerage", "일자": "Date", "목표가": "Target", "의견": "Opinion", "유진투자증권": "Eugene Investment", "DS투자증권": "DS Investment", "미래에셋증권": "Mirae Asset", "BNK투자증권": "BNK Investment", "KB증권": "KB Securities", "NH투자증권": "NH Investment", "최근 리포트 요약": "Recent report summary", "DS투자증권 · 분기 100조원 이익 체력": "DS Investment · quarterly 100tn KRW profit capacity", "2Q26 OP 91조, LSI/파운드리 2027년 연간 흑전 전망": "2Q26 OP 91tn; LSI/foundry expected to turn an annual profit in 2027", "유진투자증권 · 공격적 가격 인상 주도": "Eugene Investment · leading aggressive price hikes", "2026년 OP 355.8조 전망, 목표가 56만원": "2026 OP forecast 355.8tn, target 560,000 KRW", "BNK투자증권 · 실적 성장 추세 지속": "BNK Investment · earnings-growth trend continues", "2Q26 OP 77.7조 전망, 하반기 실적 성장 기대": "2Q26 OP forecast 77.7tn; H2 earnings growth expected", "KB증권 · CXMT 상장, 재평가의 방아쇠": "KB Securities · CXMT IPO, a re-rating trigger", "2분기 서프라이즈, 3분기 100조원 진입 전망": "Q2 surprise; Q3 expected to reach 100tn KRW", "성과급 계산용 DS 사업부 가정 보기": "View DS division assumptions for the bonus calc", "연도": "Year", "시나리오": "Scenario", "메모리": "Memory", "파운드리": "Foundry", "DS 합산": "DS total", "FnGuide 컨센서스": "FnGuide consensus", "전사 실적·목표주가·증권사별 의견": "Company results · target prices · brokerage opinions", "Naver 종목분석": "Naver stock analysis", "투자의견·목표주가 요약 확인": "Check investment opinion & target-price summary", "삼성전자 IR": "Samsung Electronics IR", "실적 발표와 과거 부문별 영업이익": "Earnings releases & past divisional operating profit", "DART 공시": "DART filings", "사업보고서·분기보고서 원문": "Annual & quarterly report originals", "삼성전자 최신 뉴스": "Latest Samsung Electronics news", "최신순 · 10분 확인": "Newest first · checked every 10 min", "반도체": "Semiconductor", "KBS · 6월 18일": "KBS · Jun 18", "삼성전자 “반도체 설계 1분기 매출 역대 최대…수익성 개선 노력”": "Samsung: “Chip design Q1 revenue hits record… working to improve profitability”", "시스템LSI의 1분기 매출이 역대 최대를 기록했으며, 회사는 수익성 개선에 집중하겠다고 밝혔습니다.": "System LSI posted record Q1 revenue, and the company said it will focus on improving profitability.", "조선비즈 · 6월 18일": "ChosunBiz · Jun 18", "시스템LSI, 역대급 매출에도 적자 전망…“체질 개선할 것”": "System LSI: loss expected despite record revenue… “will improve fundamentals”", "외형 성장에도 수익성 부담이 이어지는 가운데 경영진이 사업 체질 개선 의지를 전했습니다.": "Despite top-line growth, profitability pressure persists; management signaled intent to overhaul the business.", "성과급": "Bonus", "한국경제 · 6월 18일": "Hankyung · Jun 18", "삼성전자 DX 직원들, 성과급 격차 문제로 ‘검은 옷’ 출근": "Samsung DX employees wear black to work over the bonus-gap issue", "사업부 간 성과급 격차에 대한 문제 제기가 이어지며 직원들의 집단행동 소식이 전해졌습니다.": "Concerns over bonus gaps between divisions continue, with reports of collective action by employees.", "지디넷코리아 · 6월 18일": "ZDNet Korea · Jun 18", "2분기 상여금 충당 최소 15조…메모리 훈풍에 성과급도 ‘껑충’": "Q2 bonus provisions at least 15tn… bonuses jump on the memory tailwind", "메모리 실적 개선에 따라 상여금 충당 규모와 성과급 기대치가 함께 높아졌다는 분석입니다.": "Analysts say bonus provisions and bonus expectations rose together as memory earnings improved.", "경향신문 · 6월 18일": "Kyunghyang · Jun 18", "‘차세대 HBM 잡아라’…HBM4E 경쟁 본격화": "‘Seize next-gen HBM’… HBM4E competition heats up", "삼성전자와 SK하이닉스가 차세대 HBM 샘플 공급에 나서며 시장 선점 경쟁이 빨라지고 있습니다.": "Samsung and SK hynix are supplying next-gen HBM samples, accelerating the race for market leadership.", "뉴스 5개 더 보기": "Show 5 more articles", "뉴스 접기": "Collapse news", "모바일": "Mobile", "연합뉴스 · 6월 18일": "Yonhap · Jun 18", "삼성전자, AI 탑재 보급형 ‘갤럭시 A37 5G’ 국내 출시": "Samsung launches the AI-equipped budget ‘Galaxy A37 5G’ in Korea", "AI 기능을 담은 보급형 스마트폰을 국내에 출시하며 중저가 시장 공략을 확대합니다.": "It launches a budget smartphone with AI features in Korea, expanding its push into the mid/low-end market.", "국민일보 · 최근": "Kukmin Ilbo · recent", "빅테크 “TSMC만으로는 안돼”…삼성 파운드리에 잇단 러브콜": "Big Tech: “TSMC alone isn’t enough”… successive overtures to Samsung’s foundry", "AI칩 공급망 다변화가 삼성전자 파운드리의 신규 고객 확보 기회로 이어질 수 있다는 내용입니다.": "AI-chip supply-chain diversification could become an opportunity for Samsung’s foundry to win new customers.", "비메모리": "Non-memory", "아이뉴스24 · 6월 18일": "iNews24 · Jun 18", "삼성 비메모리 수장들 “용기 가져달라…적자는 경영진 책임”": "Samsung non-memory chiefs: “Have courage… losses are management’s responsibility”", "비메모리 사업 경영진이 적자 책임과 체질 개선 방향을 설명하며 직원들과 소통에 나섰습니다.": "Non-memory leaders explained accountability for losses and the path to improvement, reaching out to employees.", "2나노": "2nm", "지디넷코리아 · 6월 15일": "ZDNet Korea · Jun 15", "삼성 파운드리, 내년 MPW ‘2나노’ 공정까지 확대": "Samsung foundry to expand MPW to the ‘2nm’ process next year", "AI칩 고객과의 협력을 넓히기 위해 멀티프로젝트웨이퍼 지원 범위를 2나노까지 확대할 계획입니다.": "It plans to expand multi-project-wafer support to 2nm to broaden collaboration with AI-chip customers.", "세계일보 · 최근": "Segye Ilbo · recent", "삼성전자, 구글 차세대 AI칩 수주 기대감…“2나노 제조 논의”": "Samsung eyes an order for Google’s next-gen AI chip… “discussing 2nm manufacturing”", "구글의 차세대 AI칩 생산 논의가 삼성 파운드리 2나노 공정의 신규 수주 기회로 주목받고 있습니다.": "Talks on producing Google’s next-gen AI chip are drawing attention as a new-order opportunity for Samsung’s 2nm process.", "Naver API 연결 전에는 검증된 최근 기사 목록을 표시합니다.": "Until the Naver API is connected, a curated list of recent articles is shown.", "간편 계산": "Simple calc", "상세 계산": "Detailed calc", "내 조건과 3개년 영업이익만 입력하면 누적 수령액까지 자동 계산합니다.": "Enter just your details and 3-year operating profit to auto-calc the cumulative payout.", "시뮬레이션 설정": "Simulation settings", "사업부 인원": "Division headcount", "사업부별 인원": "Headcount by division", "합계": "Total", "공통": "Common", "시뮬레이션 조건": "Simulation conditions", "2026E — 상생재원 O · 허들 200조": "2026E · 200T hurdle", "2027E — 상생재원 O · 허들 200조": "2027E · 200T hurdle", "2028E — 상생재원 O · 허들 200조": "2028E · 200T hurdle", "2029~30년 — 상생재원 O · 허들 100조": "2029–30 · 100T hurdle", "2031~35년 — 상생재원 X · 허들 100조": "2031–35 · 100T, no fund", "CL4 상위 10% (×1.4)": "CL4 top 10% (×1.4)", "CL4 중위 30% (×1.2)": "CL4 mid 30% (×1.2)", "CL4 하위 60% (×1.0)": "CL4 bottom 60% (×1.0)", "CL3 (연봉제 ×1.0)": "CL3 (salaried ×1.0)", "CL2 (연봉제 ×1.0)": "CL2 (salaried ×1.0)", "비연봉제 (월급 700%)": "Non-salaried (monthly 700%)", "학술연수": "Academic training", "(3개년 전체)": "(all 3 years)", "(해당 연도 선택)": "(select that year)", "개인 · 공통 변수": "Personal · common variables", "내 연봉": "My salary", "(계약연봉+업성)": "(base + performance pay)", "근무": "Worked", "직원평균연봉(예상치)": "Avg employee salary (est.)", "주식 기준가": "Stock base price", "실효세율": "Effective tax rate", "3개년 사업부 영업이익": "3-year division operating profit", "중위값 복원": "Restore median", "평균연봉 8,500만 · 주식 기준가 · 자동세율은 현재 기본값을 사용합니다. 나머지는 상세 계산에서 조정할 수 있습니다.": "Avg salary 8,500만 · stock base price · auto tax rate use current defaults. Adjust the rest in the detailed calc.", "특별경영성과급 시뮬레이션": "Special Management Incentive simulation", "특별성과급: ((DS OP − 상생재원) − OPI 현금 지급액) × 10.5%": "Special incentive: ((DS OP − win-win fund) − OPI cash paid) × 10.5%", "배분: 부문 40% : 사업부 60%": "Allocation: segment 40% : division 60%", "최대 Bull": "Max Bull", "메모리 360 · FND -0.5 · LSI +0.5": "Memory 360 · FND -0.5 · LSI +0.5", "중위 Mid": "Mid", "메모리 280 · FND -1.5 · LSI -0.5": "Memory 280 · FND -1.5 · LSI -0.5", "최소 Bear": "Min Bear", "메모리 180 · FND -3.5 · LSI -1.5": "Memory 180 · FND -3.5 · LSI -1.5", "▸ DS 영업이익 입력": "▸ Enter DS operating profit", "(시나리오 선택 후 개별 수정 가능)": "(editable individually after choosing a scenario)", "현재 적용 가중치": "Currently applied weights", "부문": "Segment", "사업부": "Division", "사업부별 최종 수령 패키지": "Final package by division", "3개년 누적 수령액": "3-year cumulative payout", "연봉 인상률": "Salary growth rate", "복리 인상 가정 · 주수는 해당연도 지급 총량 기준": "Assumes compound raises · share counts are per that year’s total grant", "PSU 계산기": "PSU calculator", "PSU는 OPI/특별경영성과급 재원과 별도 계산입니다.": "PSU is calculated separately from OPI / Special Management Incentive funds.", "기준가 대비 주가 상승률 구간에 따라 지급 배수가 정해지는 참고 계산입니다.": "A reference calc where the payout multiple is set by the share-price gain tier vs. the base price.", "약정 기준가": "Grant base price", "PSU 기준가": "PSU base price", "CL1/CL2 약정주수": "CL1/CL2 granted shares", "CL3/CL4 약정주수": "CL3/CL4 granted shares", "약정 종료일": "Grant end date", "세후 추정 한계세율": "After-tax est. marginal rate", "세금 제외 안함": "No tax deduction", "상승률": "Gain rate", "지급배수": "Payout multiple", "CL1/2 예상": "CL1/2 est.", "CL3/4 예상": "CL3/4 est.", "구간": "Tier", "도달 주가": "Reached price", "3년 분할 수령 예상": "Estimated 3-year split payout", "수령연도": "Payout year", "CL1/2 세전": "CL1/2 pre-tax", "CL1/2 세후환산": "CL1/2 after-tax equiv.", "CL3/4 세전": "CL3/4 pre-tax", "CL3/4 세후환산": "CL3/4 after-tax equiv.", "현재 주가는 직접 입력값 기준입니다.": "Current price uses your manual input.", "세후 주수는 선택한 한계세율을 평가액에 단순 적용한 환산 주수입니다. 실제 지급 주수, 원천징수, 종합소득세 정산, 4대보험 영향과 다를 수 있습니다.": "After-tax shares are a conversion applying the chosen marginal rate to the valuation. Actual shares granted, withholding, year-end income-tax settlement, and social-insurance effects may differ.", "실제 PSU 지급 기준, 부여 주수, 기준가 산정 기간은 회사 공지와 다를 수 있습니다.": "Actual PSU payout criteria, granted shares, and base-price periods may differ from company notices.", "최근 업데이트 · 2026.06.22": "Recent updates · 2026.06.22", "학술연수 기능을 추가했습니다.": "Added the academic-training feature.", "성과급 계산을 간편 계산과 상세 계산으로 나눠 필요한 입력만 빠르게 확인할 수 있게 했습니다.": "Split the bonus calc into Simple and Detailed so you can quickly enter only what you need.", "2026~2028년 사업부별 영업이익을 한 화면에서 입력하고 3개년 누적 결과에 바로 반영하도록 개선했습니다.": "Improved entering 2026–2028 divisional operating profit on one screen and applying it directly to the 3-year cumulative result.", "연도별 연봉·월급 체계와 근무개월을 따로 설정하고, 연봉 상승률의 복리 효과를 이어서 계산하도록 했습니다.": "Let you set the salary/monthly-pay scheme and worked months per year, and carry compound salary-growth effects across years.", "공유 링크에서 연도별 수기값과 급여체계·근무개월까지 함께 복원하도록 개선했습니다.": "Improved share links to also restore per-year manual values, pay scheme, and worked months.", "모바일 입력과 3개년 표의 가독성 및 가로 스크롤 동작을 정리했습니다.": "Tidied mobile input and the 3-year table’s readability and horizontal scrolling.", "데스크톱 채팅창 크기 조절과 새로고침 후 크기 복원을 정상화했습니다.": "Fixed desktop chat-window resizing and size restore after refresh.", "특별성과급 재원 계산을 순환식에서 ((DS OP − 상생재원) − OPI 현금 지급액) × 10.5% 방식으로 원복했습니다.": "Reverted the special-incentive fund calc from a recursive formula to ((DS OP − win-win fund) − OPI cash paid) × 10.5%.", "현재 계산 조건을 링크로 복사하고 공유받은 값을 자동 복원할 수 있게 했습니다.": "Let you copy current calc settings as a link and auto-restore shared values.", "전반적인 UI/UX를 개선해 설정과 결과 영역의 정보 밀도, 가독성, 모바일 사용성을 정리했습니다.": "Improved overall UI/UX—information density, readability, and mobile usability of the settings and results areas.", "현황 탭에 2026~2028년 삼성전자 전사 실적 컨센서스를 추가했습니다.": "Added Samsung company-wide earnings consensus for 2026–2028 to the Status tab.", "여러 증권사의 목표주가와 최근 리포트 핵심 내용을 함께 볼 수 있게 했습니다.": "Let you view multiple brokerages’ target prices and recent report highlights together.", "FnGuide, Naver, 삼성전자 IR, DART 원문 링크를 추가했습니다.": "Added source links for FnGuide, Naver, Samsung IR, and DART.", "현황 탭에서 삼성전자 최신 뉴스와 짧은 미리보기를 확인할 수 있게 했습니다.": "Let you check the latest Samsung news with short previews in the Status tab.", "삼성전자 사업부별 영업이익 흐름을 볼 수 있는 현황 탭을 추가했습니다.": "Added a Status tab showing Samsung’s operating-profit flow by division.", "삼성전자 기준주가를 최신 기준으로 업데이트했습니다.": "Updated Samsung’s base share price to the latest.", "PSU 계산에 CL별 약정주수와 기준가 표시를 추가했습니다.": "Added per-CL granted shares and base-price display to the PSU calc.", "3개년 누적 수령액에서 연도별 컨센서스·수기값·세전/세후 금액을 함께 반영하도록 개선했습니다.": "Improved the 3-year cumulative payout to reflect per-year consensus, manual values, and pre/after-tax amounts.", "연봉/월급 입력 방식을 바꿀 때 이전 직접입력값이 섞이지 않도록 했습니다.": "Prevented previous manual entries from mixing when switching salary/monthly input mode.", "채팅창 크기와 글자 크기를 조절할 수 있게 했습니다.": "Let you adjust chat-window and font size.", "특별성과급 재원 계산에 순환 공식을 적용했습니다.": "Applied a recursive formula to the special-incentive fund calc.", "특별성과급 산식을 (DS OP − 상생재원 − OPI₁현금 − OPI₂자사주) × 10.5%로 명시했습니다.": "Specified the special-incentive formula as (DS OP − win-win fund − OPI₁ cash − OPI₂ shares) × 10.5%.", "3개년 누적 OPI 지급률 계산 시 평균연봉도 연도별 성장률에 맞춰 동반 상승하도록 수정했습니다.": "Fixed the 3-year cumulative OPI rate so average salary also rises with the per-year growth rate.", "2027년 이후 적자 사업부 부문 가중치 0.6 패널티가 연도 선택 시 즉시 반영되도록 수정했습니다.": "Fixed the 0.6 weight penalty for loss-making divisions from 2027 on to apply immediately when a year is selected.", "3개년 누적 OPI1(현금)을 연도별 지급률 재계산으로 정확화했습니다. (영업이익 비율로 과대 계산되던 오류 수정)": "Made 3-year cumulative OPI1 (cash) more accurate via per-year rate recalculation. (Fixed an overcount that used the operating-profit ratio.)", "3개년 누적 합계 라벨(연봉+OPI+자사주)을 명확히 표시했습니다.": "Clarified the 3-year cumulative total label (salary + OPI + shares).", "3개년 누적에 연도별 성과급 막대그래프를 추가했습니다.": "Added a per-year bonus bar chart to the 3-year cumulative view.", "평균연봉 명칭을 '직원평균연봉(예상치)'로 정리했습니다.": "Renamed average salary to “Avg employee salary (est.)”.", "PSU 계산 탭을 추가했습니다.": "Added the PSU calc tab.", "PSU 3년 분할 수령, 약정 종료일, 세후 추정 표시를 추가했습니다.": "Added PSU 3-year split payout, grant end date, and after-tax estimate display.", "평균연봉 기본값을 8,500만 원으로 조정했습니다.": "Set the default average salary to 8,500만 KRW.", "공용 채팅 히스토리와 댓글 답글 표시를 정리했습니다.": "Tidied shared chat history and comment-reply display.", "공제 상세와 작은 글씨의 가독성을 개선했습니다.": "Improved readability of deduction details and small text.", "상생재원 0.3% 차감 로직과 2031~35년 미적용 조건을 반영했습니다.": "Reflected the 0.3% win-win-fund deduction logic and its non-application in 2031–35.", "2026E~2028E 컨센서스 기준 최대·중위·최소 시나리오를 추가했습니다.": "Added Max/Mid/Min scenarios based on 2026E–2028E consensus.", "3개년 누적 수령액과 사업부별 비교 기능을 추가했습니다.": "Added 3-year cumulative payout and division-comparison features.", "실효세율 자동 계산과 직접 입력 기능을 정리했습니다.": "Tidied effective-tax-rate auto-calc and manual-entry features.", "산식 상세 가이드 보기": "View detailed formula guide", "OPI 산출 과정": "OPI calculation process", "① 전체 OPI 재원": "① Total OPI fund", "공식:": "Formula:", "DS 전체 영업이익(양수) × 10%": "DS total operating profit (positive) × 10%", "계산:": "Calc:", "② 1인당 배분액": "② Per-capita allocation", "전체 OPI 재원 ÷ 총 인원수": "Total OPI fund ÷ total headcount", "③ OPI 지급률": "③ OPI payout rate", "(최대 상한선 50%)": "(max cap 50%)", "1인당 배분액 ÷ 회사 평균 연봉": "Per-capita allocation ÷ company average salary", "④ 내 OPI (세전)": "④ My OPI (pre-tax)", "내 연봉 × OPI 지급률 × (근무개월수 ÷ 12)": "My salary × OPI rate × (worked months ÷ 12)", "⑤ 세후 실수령액": "⑤ After-tax take-home", "(2026 누진세 + 4대보험)": "(2026 progressive tax + 4 social insurances)", "누진세:": "Progressive tax:", "과표 구간별로 세율이 달라서, 도달한 구간까지 쪼개서 세금 계산 후 합산": "Rates differ by tax bracket, so tax is split across the reached brackets and summed.", "실효세율(누진 평균):": "Effective rate (progressive avg):", "성과급 세금 ÷ 성과급 세전 × 100": "Bonus tax ÷ bonus pre-tax × 100", "4대보험 (2026 본인부담):": "4 social insurances (2026 employee share):", "국민연금": "National Pension", "— 기준소득월액 상한 7,908만/년 (고소득은 추가 0원)": "— income-base monthly cap 7,908만/yr (high earners: extra 0원)", "건강보험": "Health Insurance", "장기요양": "Long-term Care", "(건보료×13.14%)": "(health premium ×13.14%)", "— 다음해 정산·12개월 분납": "— settled next year · paid over 12 months", "고용보험": "Employment Insurance", "※ 국민연금·고용보험은 지급 시 원천공제 / 건보·장기요양은 다음해 정산": "※ National Pension & Employment Insurance are withheld at payout / Health & Long-term Care are settled next year", "2026 8단계 누진세율 (지방세 10% 포함)": "2026 8-tier progressive tax (incl. 10% local tax)", "누적과표": "Cumulative tax base", "구간 도달)": "tier reached)", "성과급 세금": "Bonus tax", "(누진 합산):": "(progressive sum):", "(누진 평균)": "(progressive avg)", "OPI 세후:": "OPI after-tax:", "내년 건보:": "Next-year health ins.:", "(월": "(monthly", ", 12개월 분납)": ", paid over 12 months)", "특별경영성과급 산출 과정": "Special Management Incentive calculation process", "① 특별성과급 재원": "① Special-incentive fund", "(상생재원 차감 후 기반 산출)": "(base computed after win-win-fund deduction)", "상생재원:": "Win-win fund:", "(DS OP − 1조) × 0.3% → 먼저 차감": "(DS OP − 1tn) × 0.3% → deducted first", "성과급 기반 OP:": "Bonus-base OP:", "DS OP − 상생재원": "DS OP − win-win fund", "특별성과급 재원:": "Special-incentive fund:", "(기반 OP − OPI 현금 지급액) × 10.5%": "(base OP − OPI cash paid) × 10.5%", "재원:": "Fund:", "(OPI 현금) =": "(OPI cash) =", "③ 사업부 기초 지급률": "③ Division base payout rate", "사업부 배분 재원(전체의 60%) ÷ (사업부 가중인원 × 평균연봉)": "Division allocation fund (60% of total) ÷ (division weighted headcount × avg salary)", "※ 사업부 가중인원 = (메모리×1.0) + (공통×0.7) + (파운드리/S.LSI ×자체영익비율)": "※ Division weighted headcount = (Memory×1.0) + (Common×0.7) + (Foundry/S.LSI ×own operating-profit ratio)", "가중인원:": "Weighted headcount:", "④ 사업부별 가중치 적용 지급률": "④ Division weighted payout rate", "③에서 구한 사업부 기초 지급률 × 각 사업부 가중치": "Division base rate from ③ × each division’s weight", "⑤ 최종 합산 지급률": "⑤ Final combined payout rate", "② 부문 지급률 + ④ 사업부 가중치 적용 지급률": "② Segment rate + ④ division weighted rate", "⑥ 내 자사주 수량 도출": "⑥ Derive my share count", "[내 연봉 × 최종 지급률 × 세금제외 × 근무비율] ÷ 주식 기준가": "[My salary × final rate × tax-excluded × worked ratio] ÷ stock base price", "연결 대기'": "Awaiting connection", "삼성전자 IR 공식 부문별 영업이익 (연간, 조원) 2018~2025 · 전사값 DART 일치": "Samsung IR official operating profit by division (annual, trillion KRW) 2018–2025 · company total matches DART", "스택 막대": "Stacked bars", "범례": "Legend", "표": "Table", "이상": "and above", "누진세율 + 건보": "Progressive tax + health ins.", "종합소득세 8단계 누진세율 (소득세 + 지방소득세 10% 포함)": "Comprehensive income tax, 8-tier progressive (incl. income tax + 10% local income tax)", "건보 + 장기요양 본인부담 (성과급 세전 총액의 4.0674%)": "Health + Long-term Care employee share (4.0674% of pre-tax bonus total)", "특별경영성과급": "Special Management Incentive", "목표": "Target", "자사주 미지급": "No shares granted", "특별성과급 재원": "Special-incentive fund", "부문(공통) 지급률": "Segment (common) payout rate", "부문 가중인원": "Segment weighted headcount", "공유하기": "Share", "현금": "Cash", "지급률": "Payout rate", "세전": "Pre-tax", "소득세(원천)": "Income tax (withheld)", "세후(소득세)": "After-tax (income tax)", "자사주": "Treasury shares", "학술": "Academic", "자사주 수량": "Share vesting", "상당": "approx.", "즉시": "Immediate", "최종 수령액 (세후)": "Final payout (after-tax)", "주식": "Stock", "공제 상세": "Deductions", "소득세+4대보험": "Income tax & 4 social insurances", "소득세": "Income tax", "지방소득세": "Local income tax", "상한도달": "Cap reached", "건보·장기요양은": "Health & Long-term Care", "내년 정산": "settled next year", "세후)": "after-tax)", "자사주 (세후)": "Treasury shares (after-tax)", "평가액": "Valuation", "주식 세전": "Stock pre-tax", "세전 합계": "Pre-tax total", "기초": "Base", "가중치": "Weight", "세금제외": "Tax-excluded", "산식가이드": "Formula guide", "자동:": "Auto:", "수기값": "Manual value", "컨센": "Consensus", "소득세(지방세 포함)": "Income tax (incl. local tax)", "국민연금(상한)": "National Pension (capped)", "누적": "Cumulative", "급여(연봉)": "Pay (salary)", "연 환산": "Annualized", "급여체계": "Pay scheme", "연봉": "Annual salary", "월급": "Monthly pay", "근무개월": "Worked months", "세전)": "pre-tax)", "현금(세후)": "Cash (after-tax)", "자사주(세후)": "Treasury shares (after-tax)", "연도별 성과급 수령액 (세후)": "Bonus payout by year (after-tax)", "상생재원 만료": "Win-win fund expired", "상생재원 적용": "Win-win fund applied", "급여": "Pay", "연봉 +": "Salary +", "복리 · 주가": "compound · share price", "연봉 세후": "Salary after-tax", "소득세 + 4대보험 기준 추정 (부양가족·추가공제 미반영)": "Estimate based on income tax + 4 social insurances (excludes dependents/extra deductions)", "학술연수 (OPI2 자사주 50%)": "Academic training (OPI2 shares 50%)", "복사 실패'": "Copy failed", "공유하기'": "Share", "복사됨'": "Copied", "현재 가중 기준가": "Current weighted base price", "주식 기준가 (VWAP 기준 반영)": "Stock base price (VWAP applied)", "현재 주가는 직접 입력값 기준입니다. VWAP 자동 반영은 실패했습니다.'": "Current price uses your manual input. VWAP auto-apply failed.", "다크 모드": "Dark mode", "최대": "Max", "중위": "Mid", "최소": "Min", "연결 대기": "Awaiting connection", "갱신 · 10분마다": "Updated · every 10 min", "삼성전자 관련 최근 48시간 Naver 뉴스를 최신순으로 10분마다 갱신합니다 (계열사·중복 제외).": "Refreshes Naver news on Samsung from the last 48 hours, newest first, every 10 minutes (excludes affiliates/duplicates).", "산식 상세 가이드 접기": "Collapse detailed formula guide", "복사됨": "Copied", "복사 실패": "Copy failed", "세후": "After-tax", "연봉제": "Salaried", "비연봉제": "Non-salaried", "계약연봉": "Contract salary", "월급여": "Monthly pay", "급여(월급)": "Pay (monthly)", "후속연도 변경 가능": "editable in later years", "현금(세후·소득세)": "Cash (after-tax, income tax)", "자사주 평가액": "Treasury-share valuation", "지급 주수": "Shares granted", "복리": "compound", "주가": "share price", "컨센서스": "Consensus", "상생재원": "Win-win fund", "인당 배분액": "per-capita allocation", "세후 수령액": "after-tax payout", "3개년 실수령": "3-yr net", "내 조건": "Your profile", "근무 개월": "Months worked", "직급 · 급여 체계": "Grade and pay scheme", "기준 연도": "Target year", "공통 변수": "Shared assumptions", "세금 체계 선택": "Tax scheme", "사업부 선택": "Division", "지급 내역": "Payout breakdown", "링크 복사": "Copy link", "OPI1 현금": "OPI1 Cash", "OPI2 자사주": "OPI2 Treasury shares", "OPI 현금": "OPI Cash", "학술연수 반영": "Academic training applied", "기준가": "Base", "1년 후": "After 1 year", "2년 후": "After 2 years", "4대보험": "Social insurance", "원천공제 후": "After withholding", "건보·장기요양은 내년 정산 (12개월 분납) · 월": "Health and long-term care settle next year (12 installments) · monthly", "3개년 사업부 영업이익 (조원)": "3-year operating profit (KRW T)", "옆으로 밀면 2027·2028년과 누적이 보입니다": "Scroll right for 2027–2028 and the 3-year total", "합계(세전)": "Total pre-tax", "합계(세후)": "Total after-tax", "1주 VWAP": "1-week VWAP", "디스플레이": "Display", "VD·가전": "VD & Appliances", "하만": "Harman", "전사": "Company total", "(적자)": "(loss)", "연도별 전망·영업이익·세율과 공통 변수를 직접 조정합니다.": "Adjust yearly projections, operating profit, tax rate and shared assumptions.", "접기": "Collapse", "허들(": "Hurdle (", ") 달성 — DS OP": ") met — DS OP", ". 비우면 자동": ". Leave empty for auto", "· 직접 입력 시 그 해부터 반영": "· a typed value applies from that year", "년 성과급 반영 근무개월": ": months worked counted for the bonus", "개월 VWAP": "-month VWAP", " 평균": " average", "표의 예상 금액은 현재 주가 입력값 기준": "estimates in the table use the current share price input", "배분 재원(전체의": "allocation pool (share of total:", "평균연봉": "average salary", "근무비율": "work ratio", " 관계 유지": " relationship kept", "기준일 ": "As of ", "입력값": "Inputs", "실시간 반영": "Updates live", "원천징수 세액": "Tax withheld", "세후 현금": "After-tax cash", "세후 주식": "After-tax stock", "세금": "Income taxes", "사회보험": "Social insurance", "구분": "Component", "사업부 선택과 연동 · 연봉 인상률 복리 적용": "Synced with division · compound annual raise", "OPI 현금(세후)": "OPI Cash (after-tax)", "연도별 성과급 (세후)": "Annual after-tax bonus", "현금 + 자사주": "Cash + stock", "영업이익 (조원)": "Operating profit (KRW T)", "CL1/2·CL3/4 열은 지급 주수이며, 강조된 행은 현재 구간의 예상 금액입니다.": "CL1/2 and CL3/4 columns show vested shares; the highlighted row shows the current estimated payout.", "VWAP 기준일": "VWAP as of", "자동반영 실패": "auto price unavailable", "직접 입력값": "typed value", "직접 입력 세율": "Manual tax rate", "(공통+능력+직무조정급)": "(base + ability + job adjustment)", "최대 상한선": "cap", "(비연봉제 환산)": "(non-salaried basis)", "[월급여 × 최종 지급률(비연봉제 환산) × 세금제외 × 근무비율] ÷ 주식 기준가": "[Monthly pay × final rate (non-salaried basis) × after tax × work ratio] ÷ stock base price", "허들 미달": "Below hurdle", "수동입력": "enter it by hand", "현재 주가는 직접 입력값 기준입니다. VWAP 자동 반영은 실패했습니다.": "The current price is your typed value. The automatic VWAP update failed.", "계산 링크 복사": "Share this estimate", "3년 성과급 합계": "3-yr bonus total"};
+  var DICT = {"단일세율 (외국인)": "Flat rate (foreigner)", "OPI2 원천징수와 환급": "OPI2 withholding and refund", "OPI2는 세금 체계와 상관없이 49.5%와 보험료를 먼저 떼고, 남은 금액으로 자사주를 지급합니다.": "Whichever tax scheme applies, OPI2 first loses 49.5% plus insurance, and the rest is paid in shares.", "최종 세율보다 더 낸 세금은 다음 해 연말정산에서 현금으로 돌려받습니다. 2026년 성과급은 2028년 2월경입니다.": "Tax paid above your final rate comes back in cash at the next year-end settlement: around Feb 2028 for the 2026 bonus.", "2028년 이후도 같은 방식과 2027년 요율이 이어진다고 가정합니다. 근거:": "Later years assume the same method and 2027 rates. Sources:", "세계일보": "Segye Ilbo", "미디어워치": "Mediawatch", "조세특례제한법": "Tax law (Korean)", "(최종 세율 + 연말정산 환급)": "(final rate + year-end refund)", "OPI1 현금:": "OPI1 cash:", "실효세율만 적용": "effective rate only", "OPI2 자사주:": "OPI2 shares:", "49.5%와 보험료를 먼저 떼고, 남은 금액으로 주식 지급": "49.5% and insurance come off first; the rest is paid in shares", "2027년 보험료 (본인부담):": "2027 insurance (employee share):", "※ 국민연금, OPI1 보험료, 자율 기부금은 계산에서 제외": "※ Excludes national pension, insurance on OPI1 and voluntary donations", "(건보료×13.90%)": "(health premium × 13.90%)", "OPI2 연말정산 환급:": "OPI2 year-end refund:", "OPI2 세전 × (49.5% − 실효세율) =": "OPI2 pre-tax × (49.5% − effective rate) =", "원천징수 49.5%": "49.5% withholding", "보험료": "insurance", "파운드리·S.LSI는 6월 가정, 2028년은 전사 650조 가정입니다(2026/12/29).": "Foundry and S.LSI are June assumptions; 2028 assumes ₩650T company-wide (2026/12/29).", "숫자는 바로 수정할 수 있습니다.": "You can edit any number.", "DS 사업부 전망 · 발표 분기 비중 적용 · 단위:조": "DS division projection · released-quarter share · unit: tn", "전망": "projection", "전년비": "YoY", "600조원대 중반": "mid‑₩600Ts", "2027E 영업이익: FnGuide": "2027E operating profit: FnGuide", "컨센서스(뉴데일리 12/22 보도).": "consensus (reported by NewDaily, 12/22).", "2028E 영업이익: 시장 평균 대략치(한국경제 2026/12/29).": "2028E operating profit: approximate market average in the mid‑600‑trillion‑won range (Hankyung, 2026/12/29).", "† 표시: FnGuide Company Guide": "† marks: FnGuide Company Guide", "Naver API 키 연결 전에는 검증된 최근 기사 목록을 표시합니다.": "A checked list of recent articles is shown until the Naver API key is connected.", "금액은 억원 단위를 조원으로 환산했습니다.": "Amounts are converted to trillions of won.", "주식 기준가 (VWAP · 기준일": "Stock base price (VWAP · as of", "네이버 증권": "Naver Finance", "E·목표주가·투자의견: 네이버 증권": "E, target price and rating: Naver Finance", "목표주가·투자의견: 네이버 증권": "Target price and rating: Naver Finance", "세금 체계": "Tax scheme", "누진세 (한국 기준)": "Progressive (Korean)", "세금 체계 설명": "Tax scheme explained", "외국인 단일세율: 성과급 소득세를 20.9% (19% + 지방세 10%)로 적용하고, 4대보험은 동일하게 공제합니다.": "Foreigner flat rate: bonus income tax applied at 20.9% (19% + 10% local); the 4 social insurances are still deducted the same way.", "한국 누진세: 소득세 누진세율 + 4대보험 공제 (현행 기준).": "Korean progressive: progressive income tax + 4 social-insurance deductions (current default).", "연봉 위에 성과급을 얹어 2026년 종합소득세 8단계 누진세율(6~45%, 지방소득세 10% 포함 시 ×1.1)로 한계 세액을 계산합니다.": "The bonus is added on top of salary and taxed at the marginal rate across the 2026 8-tier income-tax brackets (6–45%, ×1.1 to include the 10% local tax).", "이 세율은 연말정산까지 끝난 최종 세율입니다. 2027년 세율표 변경은 확인되지 않아 2026년 표를 씁니다.": "This is your final rate after year-end settlement. No 2027 bracket change was found, so the 2026 table is used.", "외국인 근로자는 단일세율을 선택할 수 있습니다. 지방소득세를 더해 2026년 소득은 20.9%, 2027년 소득부터는 23.1%입니다. 2026년 성과급은 2027년에 받으므로 23.1%입니다.": "Foreign employees may elect a flat rate. Including local tax it is 20.9% on 2026 income and 23.1% from 2027. The 2026 bonus is paid in 2027, so it is taxed at 23.1%.", "소득공제·비과세·세액공제는 적용하지 않지만 보험료는 똑같이 냅니다. 소득이 낮으면 누진세가 더 유리할 수 있습니다.": "Deductions, exemptions and credits don't apply, but insurance is the same. At lower pay the progressive tax can be cheaper.", "실효세율을 직접 입력하면 최종 세율만 바뀝니다. OPI2 원천징수 49.5%와 지급 주수는 그대로입니다.": "A manual tax rate changes only the final rate. The 49.5% OPI2 withholding and the share count stay the same.", "※ 단순 참고용 계산입니다. 실제 세액·4대보험·정산 결과와 다를 수 있습니다.": "※ For reference only. Actual tax, social insurance, and year-end settlement may differ.", "단일세율": "Flat", "누진세": "Progressive", "계산기 탭": "Calculator tabs", "계산 방식 선택": "Select calculation method", "자동": "Auto", "2026년부터 2028년까지 사업부 영업이익": "Division operating profit, 2026–2028", "최종 수령 패키지 사업부 선택": "Select division for final package", "SAMSUNG 성과급 시뮬레이터 Pro": "SAMSUNG Bonus Simulator Pro", "라이트 모드": "Light mode", "성과급 시뮬레이터 Pro": "Bonus Simulator Pro", "SAMSUNG 성과급 시뮬레이터": "SAMSUNG Bonus Simulator", "DS 부문 · OPI + 특별경영성과급": "DS Division · OPI + Special Management Incentive", "본 시뮬레이터는 단순 참고용이며, 공식적인 기준과 차이가 있을 수 있습니다. 실제 수령액과 다를 수 있습니다.": "This simulator is for reference only and may differ from official criteria. Actual payouts may vary.", "성과급 계산": "Bonus Calc", "PSU 계산": "PSU Calc", "현황": "Status", "삼성전자 영업이익 추이 (역대)": "Samsung Electronics operating profit trend (historical)", "단위: 조원": "Unit: trillion KRW", "※ 막대 길이 = 회사 전체 영업이익 · 색깔 = 부문별 · 단위 조원": "※ Bar length = total company operating profit · color = by division · unit: trillion KRW", "출처: 삼성전자 IR 공시 실적 · 적자는 좌측(빗금)": "Source: Samsung Electronics IR disclosed results · losses on the left (hatched)", "향후 컨센서스": "Forward consensus", "FnGuide/Naver 기준": "Based on FnGuide/Naver", "2026E 전사 OP": "2026E company-wide OP", "2027E 전사 OP": "2027E company-wide OP", "목표주가 평균": "Avg target price", "25개 추정기관": "25 estimating firms", "투자의견": "Investment opinion", "매수권역": "Buy zone", "전사 연결 컨센서스": "Company-wide consolidated consensus", "매출액": "Revenue", "영업이익": "Operating profit", "당기순이익": "Net income", "증권사별 목표주가": "Target price by brokerage", "증권사": "Brokerage", "일자": "Date", "목표가": "Target", "의견": "Opinion", "유진투자증권": "Eugene Investment", "DS투자증권": "DS Investment", "미래에셋증권": "Mirae Asset", "BNK투자증권": "BNK Investment", "KB증권": "KB Securities", "NH투자증권": "NH Investment", "최근 리포트 요약": "Recent report summary", "DS투자증권 · 분기 100조원 이익 체력": "DS Investment · quarterly 100tn KRW profit capacity", "2Q26 OP 91조, LSI/파운드리 2027년 연간 흑전 전망": "2Q26 OP 91tn; LSI/foundry expected to turn an annual profit in 2027", "유진투자증권 · 공격적 가격 인상 주도": "Eugene Investment · leading aggressive price hikes", "2026년 OP 355.8조 전망, 목표가 56만원": "2026 OP forecast 355.8tn, target 560,000 KRW", "BNK투자증권 · 실적 성장 추세 지속": "BNK Investment · earnings-growth trend continues", "2Q26 OP 77.7조 전망, 하반기 실적 성장 기대": "2Q26 OP forecast 77.7tn; H2 earnings growth expected", "KB증권 · CXMT 상장, 재평가의 방아쇠": "KB Securities · CXMT IPO, a re-rating trigger", "2분기 서프라이즈, 3분기 100조원 진입 전망": "Q2 surprise; Q3 expected to reach 100tn KRW", "성과급 계산용 DS 사업부 가정 보기": "View DS division assumptions for the bonus calc", "연도": "Year", "시나리오": "Scenario", "메모리": "Memory", "파운드리": "Foundry", "DS 합산": "DS total", "FnGuide 컨센서스": "FnGuide consensus", "전사 실적·목표주가·증권사별 의견": "Company results · target prices · brokerage opinions", "Naver 종목분석": "Naver stock analysis", "투자의견·목표주가 요약 확인": "Check investment opinion & target-price summary", "삼성전자 IR": "Samsung Electronics IR", "실적 발표와 과거 부문별 영업이익": "Earnings releases & past divisional operating profit", "DART 공시": "DART filings", "사업보고서·분기보고서 원문": "Annual & quarterly report originals", "삼성전자 최신 뉴스": "Latest Samsung Electronics news", "최신순 · 10분 확인": "Newest first · checked every 10 min", "반도체": "Semiconductor", "KBS · 6월 18일": "KBS · Jun 18", "삼성전자 “반도체 설계 1분기 매출 역대 최대…수익성 개선 노력”": "Samsung: “Chip design Q1 revenue hits record… working to improve profitability”", "시스템LSI의 1분기 매출이 역대 최대를 기록했으며, 회사는 수익성 개선에 집중하겠다고 밝혔습니다.": "System LSI posted record Q1 revenue, and the company said it will focus on improving profitability.", "조선비즈 · 6월 18일": "ChosunBiz · Jun 18", "시스템LSI, 역대급 매출에도 적자 전망…“체질 개선할 것”": "System LSI: loss expected despite record revenue… “will improve fundamentals”", "외형 성장에도 수익성 부담이 이어지는 가운데 경영진이 사업 체질 개선 의지를 전했습니다.": "Despite top-line growth, profitability pressure persists; management signaled intent to overhaul the business.", "성과급": "Bonus", "한국경제 · 6월 18일": "Hankyung · Jun 18", "삼성전자 DX 직원들, 성과급 격차 문제로 ‘검은 옷’ 출근": "Samsung DX employees wear black to work over the bonus-gap issue", "사업부 간 성과급 격차에 대한 문제 제기가 이어지며 직원들의 집단행동 소식이 전해졌습니다.": "Concerns over bonus gaps between divisions continue, with reports of collective action by employees.", "지디넷코리아 · 6월 18일": "ZDNet Korea · Jun 18", "2분기 상여금 충당 최소 15조…메모리 훈풍에 성과급도 ‘껑충’": "Q2 bonus provisions at least 15tn… bonuses jump on the memory tailwind", "메모리 실적 개선에 따라 상여금 충당 규모와 성과급 기대치가 함께 높아졌다는 분석입니다.": "Analysts say bonus provisions and bonus expectations rose together as memory earnings improved.", "경향신문 · 6월 18일": "Kyunghyang · Jun 18", "‘차세대 HBM 잡아라’…HBM4E 경쟁 본격화": "‘Seize next-gen HBM’… HBM4E competition heats up", "삼성전자와 SK하이닉스가 차세대 HBM 샘플 공급에 나서며 시장 선점 경쟁이 빨라지고 있습니다.": "Samsung and SK hynix are supplying next-gen HBM samples, accelerating the race for market leadership.", "뉴스 5개 더 보기": "Show 5 more articles", "뉴스 접기": "Collapse news", "모바일": "Mobile", "연합뉴스 · 6월 18일": "Yonhap · Jun 18", "삼성전자, AI 탑재 보급형 ‘갤럭시 A37 5G’ 국내 출시": "Samsung launches the AI-equipped budget ‘Galaxy A37 5G’ in Korea", "AI 기능을 담은 보급형 스마트폰을 국내에 출시하며 중저가 시장 공략을 확대합니다.": "It launches a budget smartphone with AI features in Korea, expanding its push into the mid/low-end market.", "국민일보 · 최근": "Kukmin Ilbo · recent", "빅테크 “TSMC만으로는 안돼”…삼성 파운드리에 잇단 러브콜": "Big Tech: “TSMC alone isn’t enough”… successive overtures to Samsung’s foundry", "AI칩 공급망 다변화가 삼성전자 파운드리의 신규 고객 확보 기회로 이어질 수 있다는 내용입니다.": "AI-chip supply-chain diversification could become an opportunity for Samsung’s foundry to win new customers.", "비메모리": "Non-memory", "아이뉴스24 · 6월 18일": "iNews24 · Jun 18", "삼성 비메모리 수장들 “용기 가져달라…적자는 경영진 책임”": "Samsung non-memory chiefs: “Have courage… losses are management’s responsibility”", "비메모리 사업 경영진이 적자 책임과 체질 개선 방향을 설명하며 직원들과 소통에 나섰습니다.": "Non-memory leaders explained accountability for losses and the path to improvement, reaching out to employees.", "2나노": "2nm", "지디넷코리아 · 6월 15일": "ZDNet Korea · Jun 15", "삼성 파운드리, 내년 MPW ‘2나노’ 공정까지 확대": "Samsung foundry to expand MPW to the ‘2nm’ process next year", "AI칩 고객과의 협력을 넓히기 위해 멀티프로젝트웨이퍼 지원 범위를 2나노까지 확대할 계획입니다.": "It plans to expand multi-project-wafer support to 2nm to broaden collaboration with AI-chip customers.", "세계일보 · 최근": "Segye Ilbo · recent", "삼성전자, 구글 차세대 AI칩 수주 기대감…“2나노 제조 논의”": "Samsung eyes an order for Google’s next-gen AI chip… “discussing 2nm manufacturing”", "구글의 차세대 AI칩 생산 논의가 삼성 파운드리 2나노 공정의 신규 수주 기회로 주목받고 있습니다.": "Talks on producing Google’s next-gen AI chip are drawing attention as a new-order opportunity for Samsung’s 2nm process.", "Naver API 연결 전에는 검증된 최근 기사 목록을 표시합니다.": "Until the Naver API is connected, a curated list of recent articles is shown.", "간편 계산": "Simple calc", "상세 계산": "Detailed calc", "내 조건과 3개년 영업이익만 입력하면 누적 수령액까지 자동 계산합니다.": "Enter just your details and 3-year operating profit to auto-calc the cumulative payout.", "시뮬레이션 설정": "Simulation settings", "사업부 인원": "Division headcount", "사업부별 인원": "Headcount by division", "합계": "Total", "공통": "Common", "시뮬레이션 조건": "Simulation conditions", "2026E — 상생재원 O · 허들 200조": "2026E · 200T hurdle", "2027E — 상생재원 O · 허들 200조": "2027E · 200T hurdle", "2028E — 상생재원 O · 허들 200조": "2028E · 200T hurdle", "2029~30년 — 상생재원 O · 허들 100조": "2029–30 · 100T hurdle", "2031~35년 — 상생재원 X · 허들 100조": "2031–35 · 100T, no fund", "CL4 상위 10% (×1.4)": "CL4 top 10% (×1.4)", "CL4 중위 30% (×1.2)": "CL4 mid 30% (×1.2)", "CL4 하위 60% (×1.0)": "CL4 bottom 60% (×1.0)", "CL3 (연봉제 ×1.0)": "CL3 (salaried ×1.0)", "CL2 (연봉제 ×1.0)": "CL2 (salaried ×1.0)", "비연봉제 (월급 700%)": "Non-salaried (monthly 700%)", "학술연수": "Academic training", "(3개년 전체)": "(all 3 years)", "(해당 연도 선택)": "(select that year)", "개인 · 공통 변수": "Personal · common variables", "내 연봉": "My salary", "(계약연봉+업성)": "(base + performance pay)", "근무": "Worked", "직원평균연봉(예상치)": "Avg employee salary (est.)", "주식 기준가": "Stock base price", "실효세율": "Effective tax rate", "3개년 사업부 영업이익": "3-year division operating profit", "중위값 복원": "Restore median", "평균연봉 8,500만 · 주식 기준가 · 자동세율은 현재 기본값을 사용합니다. 나머지는 상세 계산에서 조정할 수 있습니다.": "Avg salary 8,500만 · stock base price · auto tax rate use current defaults. Adjust the rest in the detailed calc.", "특별경영성과급 시뮬레이션": "Special Management Incentive simulation", "특별성과급: ((DS OP − 상생재원) − OPI 현금 지급액) × 10.5%": "Special incentive: ((DS OP − win-win fund) − OPI cash paid) × 10.5%", "배분: 부문 40% : 사업부 60%": "Allocation: segment 40% : division 60%", "최대 Bull": "Max Bull", "메모리 360 · FND -0.5 · LSI +0.5": "Memory 360 · FND -0.5 · LSI +0.5", "중위 Mid": "Mid", "메모리 280 · FND -1.5 · LSI -0.5": "Memory 280 · FND -1.5 · LSI -0.5", "최소 Bear": "Min Bear", "메모리 180 · FND -3.5 · LSI -1.5": "Memory 180 · FND -3.5 · LSI -1.5", "▸ DS 영업이익 입력": "▸ Enter DS operating profit", "(시나리오 선택 후 개별 수정 가능)": "(editable individually after choosing a scenario)", "현재 적용 가중치": "Currently applied weights", "부문": "Segment", "사업부": "Division", "사업부별 최종 수령 패키지": "Final package by division", "3개년 누적 수령액": "3-year cumulative payout", "연봉 인상률": "Salary growth rate", "복리 인상 가정 · 주수는 해당연도 지급 총량 기준": "Assumes compound raises · share counts are per that year’s total grant", "PSU 계산기": "PSU calculator", "PSU는 OPI/특별경영성과급 재원과 별도 계산입니다.": "PSU is calculated separately from OPI / Special Management Incentive funds.", "기준가 대비 주가 상승률 구간에 따라 지급 배수가 정해지는 참고 계산입니다.": "A reference calc where the payout multiple is set by the share-price gain tier vs. the base price.", "약정 기준가": "Grant base price", "PSU 기준가": "PSU base price", "CL1/CL2 약정주수": "CL1/CL2 granted shares", "CL3/CL4 약정주수": "CL3/CL4 granted shares", "약정 종료일": "Grant end date", "세후 추정 한계세율": "After-tax est. marginal rate", "세금 제외 안함": "No tax deduction", "상승률": "Gain rate", "지급배수": "Payout multiple", "CL1/2 예상": "CL1/2 est.", "CL3/4 예상": "CL3/4 est.", "구간": "Tier", "도달 주가": "Reached price", "3년 분할 수령 예상": "Estimated 3-year split payout", "수령연도": "Payout year", "CL1/2 세전": "CL1/2 pre-tax", "CL1/2 세후환산": "CL1/2 after-tax equiv.", "CL3/4 세전": "CL3/4 pre-tax", "CL3/4 세후환산": "CL3/4 after-tax equiv.", "현재 주가는 직접 입력값 기준입니다.": "Current price uses your manual input.", "세후 주수는 선택한 한계세율을 평가액에 단순 적용한 환산 주수입니다. 실제 지급 주수, 원천징수, 종합소득세 정산, 4대보험 영향과 다를 수 있습니다.": "After-tax shares are a conversion applying the chosen marginal rate to the valuation. Actual shares granted, withholding, year-end income-tax settlement, and social-insurance effects may differ.", "실제 PSU 지급 기준, 부여 주수, 기준가 산정 기간은 회사 공지와 다를 수 있습니다.": "Actual PSU payout criteria, granted shares, and base-price periods may differ from company notices.", "최근 업데이트 · 2026.06.22": "Recent updates · 2026.06.22", "학술연수 기능을 추가했습니다.": "Added the academic-training feature.", "성과급 계산을 간편 계산과 상세 계산으로 나눠 필요한 입력만 빠르게 확인할 수 있게 했습니다.": "Split the bonus calc into Simple and Detailed so you can quickly enter only what you need.", "2026~2028년 사업부별 영업이익을 한 화면에서 입력하고 3개년 누적 결과에 바로 반영하도록 개선했습니다.": "Improved entering 2026–2028 divisional operating profit on one screen and applying it directly to the 3-year cumulative result.", "연도별 연봉·월급 체계와 근무개월을 따로 설정하고, 연봉 상승률의 복리 효과를 이어서 계산하도록 했습니다.": "Let you set the salary/monthly-pay scheme and worked months per year, and carry compound salary-growth effects across years.", "공유 링크에서 연도별 수기값과 급여체계·근무개월까지 함께 복원하도록 개선했습니다.": "Improved share links to also restore per-year manual values, pay scheme, and worked months.", "모바일 입력과 3개년 표의 가독성 및 가로 스크롤 동작을 정리했습니다.": "Tidied mobile input and the 3-year table’s readability and horizontal scrolling.", "데스크톱 채팅창 크기 조절과 새로고침 후 크기 복원을 정상화했습니다.": "Fixed desktop chat-window resizing and size restore after refresh.", "특별성과급 재원 계산을 순환식에서 ((DS OP − 상생재원) − OPI 현금 지급액) × 10.5% 방식으로 원복했습니다.": "Reverted the special-incentive fund calc from a recursive formula to ((DS OP − win-win fund) − OPI cash paid) × 10.5%.", "현재 계산 조건을 링크로 복사하고 공유받은 값을 자동 복원할 수 있게 했습니다.": "Let you copy current calc settings as a link and auto-restore shared values.", "전반적인 UI/UX를 개선해 설정과 결과 영역의 정보 밀도, 가독성, 모바일 사용성을 정리했습니다.": "Improved overall UI/UX—information density, readability, and mobile usability of the settings and results areas.", "현황 탭에 2026~2028년 삼성전자 전사 실적 컨센서스를 추가했습니다.": "Added Samsung company-wide earnings consensus for 2026–2028 to the Status tab.", "여러 증권사의 목표주가와 최근 리포트 핵심 내용을 함께 볼 수 있게 했습니다.": "Let you view multiple brokerages’ target prices and recent report highlights together.", "FnGuide, Naver, 삼성전자 IR, DART 원문 링크를 추가했습니다.": "Added source links for FnGuide, Naver, Samsung IR, and DART.", "현황 탭에서 삼성전자 최신 뉴스와 짧은 미리보기를 확인할 수 있게 했습니다.": "Let you check the latest Samsung news with short previews in the Status tab.", "삼성전자 사업부별 영업이익 흐름을 볼 수 있는 현황 탭을 추가했습니다.": "Added a Status tab showing Samsung’s operating-profit flow by division.", "삼성전자 기준주가를 최신 기준으로 업데이트했습니다.": "Updated Samsung’s base share price to the latest.", "PSU 계산에 CL별 약정주수와 기준가 표시를 추가했습니다.": "Added per-CL granted shares and base-price display to the PSU calc.", "3개년 누적 수령액에서 연도별 컨센서스·수기값·세전/세후 금액을 함께 반영하도록 개선했습니다.": "Improved the 3-year cumulative payout to reflect per-year consensus, manual values, and pre/after-tax amounts.", "연봉/월급 입력 방식을 바꿀 때 이전 직접입력값이 섞이지 않도록 했습니다.": "Prevented previous manual entries from mixing when switching salary/monthly input mode.", "채팅창 크기와 글자 크기를 조절할 수 있게 했습니다.": "Let you adjust chat-window and font size.", "특별성과급 재원 계산에 순환 공식을 적용했습니다.": "Applied a recursive formula to the special-incentive fund calc.", "특별성과급 산식을 (DS OP − 상생재원 − OPI₁현금 − OPI₂자사주) × 10.5%로 명시했습니다.": "Specified the special-incentive formula as (DS OP − win-win fund − OPI₁ cash − OPI₂ shares) × 10.5%.", "3개년 누적 OPI 지급률 계산 시 평균연봉도 연도별 성장률에 맞춰 동반 상승하도록 수정했습니다.": "Fixed the 3-year cumulative OPI rate so average salary also rises with the per-year growth rate.", "2027년 이후 적자 사업부 부문 가중치 0.6 패널티가 연도 선택 시 즉시 반영되도록 수정했습니다.": "Fixed the 0.6 weight penalty for loss-making divisions from 2027 on to apply immediately when a year is selected.", "3개년 누적 OPI1(현금)을 연도별 지급률 재계산으로 정확화했습니다. (영업이익 비율로 과대 계산되던 오류 수정)": "Made 3-year cumulative OPI1 (cash) more accurate via per-year rate recalculation. (Fixed an overcount that used the operating-profit ratio.)", "3개년 누적 합계 라벨(연봉+OPI+자사주)을 명확히 표시했습니다.": "Clarified the 3-year cumulative total label (salary + OPI + shares).", "3개년 누적에 연도별 성과급 막대그래프를 추가했습니다.": "Added a per-year bonus bar chart to the 3-year cumulative view.", "평균연봉 명칭을 '직원평균연봉(예상치)'로 정리했습니다.": "Renamed average salary to “Avg employee salary (est.)”.", "PSU 계산 탭을 추가했습니다.": "Added the PSU calc tab.", "PSU 3년 분할 수령, 약정 종료일, 세후 추정 표시를 추가했습니다.": "Added PSU 3-year split payout, grant end date, and after-tax estimate display.", "평균연봉 기본값을 8,500만 원으로 조정했습니다.": "Set the default average salary to 8,500만 KRW.", "공용 채팅 히스토리와 댓글 답글 표시를 정리했습니다.": "Tidied shared chat history and comment-reply display.", "공제 상세와 작은 글씨의 가독성을 개선했습니다.": "Improved readability of deduction details and small text.", "상생재원 0.3% 차감 로직과 2031~35년 미적용 조건을 반영했습니다.": "Reflected the 0.3% win-win-fund deduction logic and its non-application in 2031–35.", "2026E~2028E 컨센서스 기준 최대·중위·최소 시나리오를 추가했습니다.": "Added Max/Mid/Min scenarios based on 2026E–2028E consensus.", "3개년 누적 수령액과 사업부별 비교 기능을 추가했습니다.": "Added 3-year cumulative payout and division-comparison features.", "실효세율 자동 계산과 직접 입력 기능을 정리했습니다.": "Tidied effective-tax-rate auto-calc and manual-entry features.", "산식 상세 가이드 보기": "View detailed formula guide", "OPI 산출 과정": "OPI calculation process", "① 전체 OPI 재원": "① Total OPI fund", "공식:": "Formula:", "DS 전체 영업이익(양수) × 10%": "DS total operating profit (positive) × 10%", "계산:": "Calc:", "② 1인당 배분액": "② Per-capita allocation", "전체 OPI 재원 ÷ 총 인원수": "Total OPI fund ÷ total headcount", "③ OPI 지급률": "③ OPI payout rate", "(최대 상한선 50%)": "(max cap 50%)", "1인당 배분액 ÷ 회사 평균 연봉": "Per-capita allocation ÷ company average salary", "④ 내 OPI (세전)": "④ My OPI (pre-tax)", "내 연봉 × OPI 지급률 × (근무개월수 ÷ 12)": "My salary × OPI rate × (worked months ÷ 12)", "⑤ 세후 실수령액": "⑤ After-tax take-home", "누진세:": "Progressive tax:", "과표 구간별로 세율이 달라서, 도달한 구간까지 쪼개서 세금 계산 후 합산": "Rates differ by tax bracket, so tax is split across the reached brackets and summed.", "실효세율(누진 평균):": "Effective rate (progressive avg):", "성과급 세금 ÷ 성과급 세전 × 100": "Bonus tax ÷ bonus pre-tax × 100", "4대보험 (2026 본인부담):": "4 social insurances (2026 employee share):", "국민연금": "National Pension", "— 기준소득월액 상한 7,908만/년 (고소득은 추가 0원)": "— income-base monthly cap 7,908만/yr (high earners: extra 0원)", "건강보험": "Health Insurance", "장기요양": "Long-term Care", "(건보료×13.14%)": "(health premium ×13.14%)", "고용보험": "Employment Insurance", "2026 8단계 누진세율 (지방세 10% 포함)": "2026 8-tier progressive tax (incl. 10% local tax)", "누적과표": "Cumulative tax base", "구간 도달)": "tier reached)", "성과급 세금": "Bonus tax", "(누진 합산):": "(progressive sum):", "(누진 평균)": "(progressive avg)", "OPI 세후:": "OPI after-tax:", "내년 건보:": "Next-year health ins.:", "(월": "(monthly", ", 12개월 분납)": ", paid over 12 months)", "특별경영성과급 산출 과정": "Special Management Incentive calculation process", "① 특별성과급 재원": "① Special-incentive fund", "(상생재원 차감 후 기반 산출)": "(base computed after win-win-fund deduction)", "상생재원:": "Win-win fund:", "(DS OP − 1조) × 0.3% → 먼저 차감": "(DS OP − 1tn) × 0.3% → deducted first", "성과급 기반 OP:": "Bonus-base OP:", "DS OP − 상생재원": "DS OP − win-win fund", "특별성과급 재원:": "Special-incentive fund:", "(기반 OP − OPI 현금 지급액) × 10.5%": "(base OP − OPI cash paid) × 10.5%", "재원:": "Fund:", "(OPI 현금) =": "(OPI cash) =", "③ 사업부 기초 지급률": "③ Division base payout rate", "사업부 배분 재원(전체의 60%) ÷ (사업부 가중인원 × 평균연봉)": "Division allocation fund (60% of total) ÷ (division weighted headcount × avg salary)", "※ 사업부 가중인원 = (메모리×1.0) + (공통×0.7) + (파운드리/S.LSI ×자체영익비율)": "※ Division weighted headcount = (Memory×1.0) + (Common×0.7) + (Foundry/S.LSI ×own operating-profit ratio)", "가중인원:": "Weighted headcount:", "④ 사업부별 가중치 적용 지급률": "④ Division weighted payout rate", "③에서 구한 사업부 기초 지급률 × 각 사업부 가중치": "Division base rate from ③ × each division’s weight", "⑤ 최종 합산 지급률": "⑤ Final combined payout rate", "② 부문 지급률 + ④ 사업부 가중치 적용 지급률": "② Segment rate + ④ division weighted rate", "⑥ 내 자사주 수량 도출": "⑥ Derive my share count", "[내 연봉 × 최종 지급률 × (1 − 원천징수 49.5% − 보험료 5.09%) × 근무비율] ÷ 주식 기준가": "[My salary × final rate × (1 − 49.5% withholding − 5.09% insurance) × work ratio] ÷ stock base price", "연결 대기'": "Awaiting connection", "삼성전자 IR 공식 부문별 영업이익 (연간, 조원) 2018~2025 · 전사값 DART 일치": "Samsung IR official operating profit by division (annual, trillion KRW) 2018–2025 · company total matches DART", "스택 막대": "Stacked bars", "범례": "Legend", "표": "Table", "이상": "and above", "누진세율 + 건보": "Progressive tax + health ins.", "종합소득세 8단계 누진세율 (소득세 + 지방소득세 10% 포함)": "Comprehensive income tax, 8-tier progressive (incl. income tax + 10% local income tax)", "건보 + 장기요양 본인부담 (성과급 세전 총액의 4.0674%)": "Health + Long-term Care employee share (4.0674% of pre-tax bonus total)", "특별경영성과급": "Special Management Incentive", "목표": "Target", "자사주 미지급": "No shares granted", "특별성과급 재원": "Special-incentive fund", "부문(공통) 지급률": "Segment (common) payout rate", "부문 가중인원": "Segment weighted headcount", "공유하기": "Share", "현금": "Cash", "지급률": "Payout rate", "세전": "Pre-tax", "소득세(원천)": "Income tax (withheld)", "세후(소득세)": "After-tax (income tax)", "자사주": "Treasury shares", "학술": "Academic", "자사주 수량": "Share vesting", "상당": "approx.", "즉시": "Immediate", "최종 수령액 (세후)": "Final payout (after-tax)", "주식": "Stock", "공제 상세": "Deductions", "소득세+4대보험": "Income tax & 4 social insurances", "소득세": "Income tax", "지방소득세": "Local income tax", "상한도달": "Cap reached", "건보·장기요양은": "Health & Long-term Care", "내년 정산": "settled next year", "세후)": "after-tax)", "자사주 (세후)": "Treasury shares (after-tax)", "평가액": "Valuation", "주식 세전": "Stock pre-tax", "세전 합계": "Pre-tax total", "기초": "Base", "가중치": "Weight", "세금제외": "Tax-excluded", "산식가이드": "Formula guide", "자동:": "Auto:", "수기값": "Manual value", "컨센": "Consensus", "소득세(지방세 포함)": "Income tax (incl. local tax)", "국민연금(상한)": "National Pension (capped)", "누적": "Cumulative", "급여(연봉)": "Pay (salary)", "연 환산": "Annualized", "급여체계": "Pay scheme", "연봉": "Annual salary", "월급": "Monthly pay", "근무개월": "Worked months", "세전)": "pre-tax)", "현금(세후)": "Cash (after-tax)", "자사주(세후)": "Treasury shares (after-tax)", "연도별 성과급 수령액 (세후)": "Bonus payout by year (after-tax)", "상생재원 만료": "Win-win fund expired", "상생재원 적용": "Win-win fund applied", "급여": "Pay", "연봉 +": "Salary +", "복리 · 주가": "compound · share price", "연봉 세후": "Salary after-tax", "소득세 + 4대보험 기준 추정 (부양가족·추가공제 미반영)": "Estimate based on income tax + 4 social insurances (excludes dependents/extra deductions)", "학술연수 (OPI2 자사주 50%)": "Academic training (OPI2 shares 50%)", "복사 실패'": "Copy failed", "공유하기'": "Share", "복사됨'": "Copied", "현재 가중 기준가": "Current weighted base price", "주식 기준가 (VWAP 기준 반영)": "Stock base price (VWAP applied)", "현재 주가는 직접 입력값 기준입니다. VWAP 자동 반영은 실패했습니다.'": "Current price uses your manual input. VWAP auto-apply failed.", "다크 모드": "Dark mode", "최대": "Max", "중위": "Mid", "최소": "Min", "연결 대기": "Awaiting connection", "갱신 · 10분마다": "Updated · every 10 min", "삼성전자 관련 최근 48시간 Naver 뉴스를 최신순으로 10분마다 갱신합니다 (계열사·중복 제외).": "Refreshes Naver news on Samsung from the last 48 hours, newest first, every 10 minutes (excludes affiliates/duplicates).", "산식 상세 가이드 접기": "Collapse detailed formula guide", "복사됨": "Copied", "복사 실패": "Copy failed", "세후": "After-tax", "연봉제": "Salaried", "비연봉제": "Non-salaried", "계약연봉": "Contract salary", "월급여": "Monthly pay", "급여(월급)": "Pay (monthly)", "후속연도 변경 가능": "editable in later years", "현금(세후·소득세)": "Cash (after-tax, income tax)", "자사주 평가액": "Treasury-share valuation", "지급 주수": "Shares granted", "복리": "compound", "주가": "share price", "컨센서스": "Consensus", "상생재원": "Win-win fund", "인당 배분액": "per-capita allocation", "세후 수령액": "after-tax payout", "3개년 실수령": "3-yr net", "내 조건": "Your profile", "근무 개월": "Months worked", "직급 · 급여 체계": "Grade and pay scheme", "기준 연도": "Target year", "공통 변수": "Shared assumptions", "세금 체계 선택": "Tax scheme", "사업부 선택": "Division", "지급 내역": "Payout breakdown", "링크 복사": "Copy link", "OPI1 현금": "OPI1 Cash", "OPI2 자사주": "OPI2 Treasury shares", "OPI 현금": "OPI Cash", "학술연수 반영": "Academic training applied", "기준가": "Base", "1년 후": "After 1 year", "2년 후": "After 2 years", "4대보험": "Social insurance", "3개년 사업부 영업이익 (조원)": "3-year operating profit (KRW T)", "옆으로 밀면 2027·2028년과 누적이 보입니다": "Scroll right for 2027–2028 and the 3-year total", "합계(세전)": "Total pre-tax", "합계(세후)": "Total after-tax", "1주 VWAP": "1-week VWAP", "디스플레이": "Display", "VD·가전": "VD & Appliances", "하만": "Harman", "전사": "Company total", "(적자)": "(loss)", "연도별 전망·영업이익·세율과 공통 변수를 직접 조정합니다.": "Adjust yearly projections, operating profit, tax rate and shared assumptions.", "접기": "Collapse", "허들(": "Hurdle (", ") 달성 — DS OP": ") met — DS OP", ". 비우면 자동": ". Leave empty for auto", "· 직접 입력 시 그 해부터 반영": "· a typed value applies from that year", "년 성과급 반영 근무개월": ": months worked counted for the bonus", "개월 VWAP": "-month VWAP", " 평균": " average", "표의 예상 금액은 현재 주가 입력값 기준": "estimates in the table use the current share price input", "배분 재원(전체의": "allocation pool (share of total:", "평균연봉": "average salary", "근무비율": "work ratio", " 관계 유지": " relationship kept", "기준일 ": "As of ", "입력값": "Inputs", "실시간 반영": "Updates live", "원천징수 세액": "Tax withheld", "세후 현금": "After-tax cash", "세후 주식": "After-tax stock", "세금": "Income taxes", "사회보험": "Social insurance", "구분": "Component", "사업부 선택과 연동 · 연봉 인상률 복리 적용": "Synced with division · compound annual raise", "OPI 현금(세후)": "OPI Cash (after-tax)", "연도별 성과급 (세후)": "Annual after-tax bonus", "현금 + 자사주": "Cash + stock", "영업이익 (조원)": "Operating profit (KRW T)", "CL1/2·CL3/4 열은 지급 주수이며, 강조된 행은 현재 구간의 예상 금액입니다.": "CL1/2 and CL3/4 columns show vested shares; the highlighted row shows the current estimated payout.", "VWAP 기준일": "VWAP as of", "자동반영 실패": "auto price unavailable", "직접 입력값": "typed value", "직접 입력 세율": "Manual tax rate", "(공통+능력+직무조정급)": "(base + ability + job adjustment)", "최대 상한선": "cap", "(비연봉제 환산)": "(non-salaried basis)", "[월급여 × 최종 지급률(비연봉제 환산) × (1 − 원천징수 49.5% − 보험료 5.09%) × 근무비율] ÷ 주식 기준가": "[Monthly pay × final rate (non-salaried basis) × (1 − 49.5% withholding − 5.09% insurance) × work ratio] ÷ stock base price", "허들 미달": "Below hurdle", "수동입력": "enter it by hand", "현재 주가는 직접 입력값 기준입니다. VWAP 자동 반영은 실패했습니다.": "The current price is your typed value. The automatic VWAP update failed.", "계산 링크 복사": "Share this estimate", "3년 성과급 합계": "3-yr bonus total"};
   var TITLE_KO = "SAMSUNG \uc131\uacfc\uae09 \uc2dc\ubbac\ub808\uc774\ud130 Pro";
   var ATTRS = ["placeholder","title","aria-label","alt"];
   var OBS = {childList:true,subtree:true,characterData:true,attributeFilter:ATTRS};
