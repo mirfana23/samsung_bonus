@@ -37,6 +37,9 @@ between Korean and English.
   If it fails, the page uses `stock_price.json` (a saved snapshot).
 - `GET /api/news` (`site/api/news.js`): Naver news search through NAVER API HUB. Off until
   `NAVER_CLIENT_ID` and `NAVER_CLIENT_SECRET` are set in Vercel; the page then shows its saved list.
+- Company-wide 2027E operating profit (FnGuide consensus, 2026/12/18) and the approximate 2028E
+  figure (Hankyung, 2026/12/29) are saved in `index.html` and updated by hand. Table cells marked
+  `†` are still FnGuide 2026/06/17.
 - The memory / foundry / LSI profit scenarios are fixed (June 2026) and do not update.
 - Tests: `node --test tests/*.test.js` from the repo root.
 
