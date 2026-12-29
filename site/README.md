@@ -29,6 +29,17 @@ between Korean and English.
   left unchanged in both languages, so figures keep the original layout and width.
 - Anything not in the dictionary (e.g. number-only fragments) simply stays Korean.
 
+## Live data
+
+- `GET /api/price` (`site/api/price.js`): Samsung Electronics (005930) 1-week / 1-month / 2-month
+  volume-weighted average of daily closes, finished trading days only, plus the 2026E consensus.
+  Source: Naver Finance (unofficial endpoints, may break). Cached 10 minutes.
+  If it fails, the page uses `stock_price.json` (a saved snapshot).
+- `GET /api/news` (`site/api/news.js`): Naver news search through NAVER API HUB. Off until
+  `NAVER_CLIENT_ID` and `NAVER_CLIENT_SECRET` are set in Vercel; the page then shows its saved list.
+- The memory / foundry / LSI profit scenarios are fixed (June 2026) and do not update.
+- Tests: `node --test tests/*.test.js` from the repo root.
+
 ## What was removed
 
 - **Live chat widget** — floating `chatFab` button + `chatPopup` window, HTML + JS.
