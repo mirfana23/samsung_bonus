@@ -40,7 +40,9 @@ between Korean and English.
 - Company-wide 2027E operating profit (FnGuide consensus, 2026/12/18) and the approximate 2028E
   figure (Hankyung, 2026/12/29) are saved in `index.html` and updated by hand. Table cells marked
   `†` are still FnGuide 2026/06/17.
-- The memory / foundry / LSI profit scenarios are fixed (June 2026) and do not update.
+- The memory / foundry / LSI profit scenarios are fixed values (2026/12/29) and do not update.
+  Mid = company-wide forecast × DS share of released Q1–Q3 2026 operating profit (249.4 / 254.1),
+  minus June foundry and LSI assumptions. 2028 assumes 650조 company-wide. See `SCENARIOS`.
 - Tests: `node --test tests/*.test.js` from the repo root.
 
 ## What was removed
