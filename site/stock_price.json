@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-06-22T13:42:07Z",
-  "base_date": "2026-06-19",
-  "latest_date": "2026-06-19",
-  "latest_close": 354000,
-  "vwap_1w": 345520,
-  "vwap_1m": 321951,
-  "vwap_2m": 291863,
-  "psu_price": 319778,
-  "days_1w": 6,
-  "days_1m": 22,
-  "days_2m": 41
+  "updated_at": "2026-12-29T05:27:39.896Z",
+  "base_date": "2026-12-28",
+  "latest_date": "2026-12-28",
+  "latest_close": 179100,
+  "vwap_1w": 181909,
+  "vwap_1m": 184180,
+  "vwap_2m": 193187,
+  "psu_price": 186425,
+  "days_1w": 5,
+  "days_1m": 20,
+  "days_2m": 43
 }
