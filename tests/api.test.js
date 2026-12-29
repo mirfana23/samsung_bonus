@@ -24,8 +24,17 @@ test('vwap weights closes by volume', () => {
     assert.strictEqual(price.vwap([{ close: 100, volume: 1 }, { close: 200, volume: 3 }]), 175);
 });
 
-test('consensus is dropped when a field is missing', () => {
-    assert.strictEqual(price.parseConsensus({ financeInfo: { trTitleList: [{ key: '202612', isConsensus: 'Y' }], rowList: [] } }, {}), null);
+test('consensus follows the estimate year and keeps the fields it has', () => {
+    const annual = { financeInfo: {
+        trTitleList: [{ key: '202612', isConsensus: 'N' }, { key: '202712', isConsensus: 'Y' }],
+        rowList: [{ title: '영업이익', columns: { 202712: { value: '4,000,000' } } }]
+    } };
+    const out = price.parseConsensus(annual, { consensusInfo: { createDate: '2027-03-02', priceTargetMean: '400,000' } });
+    assert.strictEqual(out.year, 2027);
+    assert.strictEqual(out.op, 4000000);
+    assert.strictEqual(out.targetPrice, 400000);
+    assert.strictEqual(out.eps, null);
+    assert.strictEqual(price.parseConsensus(annual, {}), null);
 });
 
 test('news keeps recent Naver Samsung Electronics stories once', () => {

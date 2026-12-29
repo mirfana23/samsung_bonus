@@ -75,7 +75,9 @@ function parseConsensus(annual, integration) {
         targetPrice: num(target.priceTargetMean),
         opinion: num(target.recommMean)
     };
-    return Object.values(out).every((v) => v !== null) ? out : null;
+    // 날짜가 없으면 표시하지 않는다. 빠진 항목은 null 로 두고 나머지는 사용
+    const hasValue = Object.keys(out).some((k) => k !== 'date' && k !== 'year' && out[k] !== null);
+    return out.date && hasValue ? out : null;
 }
 
 async function get(url, as) {
